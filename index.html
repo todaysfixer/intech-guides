@@ -4,64 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#00205c">
-  <meta name="description" content="Create your first WhatsApp template with Intech. A silent Intech walkthrough, real screenshots and simple interactive steps, from signing in to Meta through to approval.">
-  <meta name="intech-build" content="7.0.0">
-  <title>Create a WhatsApp template | Intech Learning Centre</title>
+  <meta name="description" content="Create a WhatsApp template with Intech. One small task at a time, with clear pictures and help when you need it.">
+  <meta name="intech-build" content="8.0.0">
+  <title>WhatsApp template guide | Intech</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/guide.css?v=7.0.0">
-  <link rel="stylesheet" href="assets/brand.css?v=7.0.0">
-  <link rel="stylesheet" href="assets/video.css?v=7.0.0">
-  <link rel="stylesheet" href="assets/entry.css?v=7.0.0">
-  <script src="assets/guide-content.js?v=7.0.0" defer></script>
-  <script src="assets/guide.js?v=7.0.0" defer></script>
-  <script src="assets/video.js?v=7.0.0" defer></script>
+  <link rel="stylesheet" href="assets/guide.css?v=8.0.0">
+  <link rel="stylesheet" href="assets/video.css?v=8.0.0">
+  <script src="assets/guide-content.js?v=8.0.0" defer></script>
+  <script src="assets/guide.js?v=8.0.0" defer></script>
+  <script src="assets/video.js?v=8.0.0" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#fallback">Skip to the current step</a>
-<div class="utility-bar"><div class="utility-inner"><a href="tel:+442380242525">023 8024 2525</a><span>Your Technology. Simplified.</span></div></div>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="https://www.intechgroup.co.uk/" target="_blank" rel="noopener noreferrer" aria-label="Intech website, opens in a new tab"><img class="brand-logo" src="assets/brand/intech-logo-colour.webp" alt="Intech · Telecom · I.T. · Mobile" width="600" height="224"></a>
-    <span class="brand-subtitle">Customer Learning Centre</span>
-    <a class="header-help" href="mailto:support@intechgroup.co.uk">Need a hand? <span class="icon-external" aria-hidden="true"></span></a>
-  </div>
-</header>
+<a class="skip-link" href="#fallback">Skip to the instructions</a>
+<header class="site-header"><div class="header-inner">
+  <img class="brand-logo" src="assets/brand/intech-logo-colour.webp" alt="Intech" width="600" height="224">
+  <span class="guide-label">WhatsApp guide</span>
+  <button class="help-button" id="open-help" type="button" aria-haspopup="dialog" hidden><span aria-hidden="true">?</span> Help</button>
+</div></header>
 <main class="shell">
-  <section class="intro" aria-labelledby="page-title">
-    <div class="intro-copy">
-      <p class="eyebrow"><span class="little-dot" aria-hidden="true"></span> WHATSAPP · GETTING STARTED</p>
-      <h1 id="page-title">Your first template.<br><span>One simple step at a time.</span></h1>
-      <p class="intro-description">Follow nine short steps to prepare and submit your first WhatsApp template.</p>
-      <div class="intro-actions">
-        <a class="button primary" id="start-guide" href="#fallback" aria-describedby="start-guide-context two-tab-note"><span id="start-guide-label">Start the guide</span><span aria-hidden="true">→</span></a>
-        <span class="guide-start-context" id="start-guide-context">Step 1 of 9 · Open and sign in</span>
+  <section id="application" aria-label="Create your WhatsApp template" hidden>
+    <div class="journey-bar"><span id="journey-count">Step 1 of 12</span><span id="work-location">On Meta</span></div>
+    <progress id="progress" value="1" max="12" aria-label="Your place in the guide"></progress>
+    <article class="step-card">
+      <div class="step-content" id="step-content">
+        <h1 id="step-title" tabindex="-1"></h1>
+        <p class="step-lead" id="step-lead"></p>
+        <div id="step-action"></div>
+        <div id="visual"></div>
+        <div id="activity"></div>
       </div>
-      <p class="two-tab-note" id="two-tab-note">Make each change in WhatsApp Manager, then return here for the next step.</p>
-      <div class="intro-shortcuts"><a class="manager-shortcut" id="manager-link" href="https://business.facebook.com/wa/manage/home/" target="_blank" rel="noopener noreferrer"><span>Open WhatsApp Manager <span class="icon-external" aria-hidden="true"></span><small>Official Meta website · Opens in a new tab</small></span></a><p class="watch-shortcut"><a href="#video-guide" id="watch-shortcut"><span class="play-icon" aria-hidden="true"></span>Watch the Intech walkthrough <span class="watch-duration">1:21</span></a></p></div>
-    </div>
-    <div class="intro-visual" aria-hidden="true">
-      <div class="message-demo"><div class="demo-label"><span class="demo-avatar">i</span><span>Your business</span><span class="demo-check">✓</span></div><div class="demo-bubble">Hello from our team.<br>How can we help you today?<span>Example message · 10:00</span></div><div class="demo-caption"><span>✓</span> Clear messages. Confident customers.</div></div>
-    </div>
+    </article>
+    <p id="storage-notice" class="notice" role="status" hidden></p>
+    <footer class="step-footer"><div class="step-navigation">
+      <button class="back-button" id="back" type="button">← Back</button>
+      <button class="button primary" id="copy-message" type="button" hidden>Copy &amp; next →</button>
+      <button class="button primary" id="next" type="button">Next →</button>
+      <a class="button primary" id="finish-action" hidden></a>
+    </div></footer>
   </section>
-  <details class="before-start">
-    <summary>Before you start <span>What you need and how this guide works</span></summary>
-    <div class="before-grid">
-      <p><strong>Have your login ready.</strong> Use the Meta account that has access to your existing business WhatsApp account. Intech should already have connected that account to Wildix.</p>
-      <p><strong>Keep two tabs open.</strong> Make each change on Meta, then return here. A computer is easiest. On a phone, use your browser’s tab switcher to come back.</p>
-      <p><strong>Use the correct category.</strong> This guide uses a Marketing example. For appointment reminders or other service updates, ask Intech to confirm the category and Wildix support first.</p>
-      <p><strong>Practise safely.</strong> The guide cannot log in, submit a template or check approval for you. Practice text and progress are saved in this browser. Keep customer and patient information out of the examples.</p>
-    </div>
-  </details>
+  <section id="fallback" class="fallback-card">
+    <h1>Create your WhatsApp template</h1><p>Follow these steps in WhatsApp Manager. Keep this guide open beside it.</p>
+    <ol>
+      <li><a href="https://business.facebook.com/wa/manage/home/" target="_blank" rel="noopener noreferrer">Open WhatsApp Manager</a> and sign in with the account you use for your business.</li>
+      <li>Choose your existing business WhatsApp account at the top right.</li>
+      <li>Open Message templates, then Manage templates if shown.</li>
+      <li>Select Create template.</li>
+      <li>For this introduction, choose Marketing, then Custom or Default, then Next.</li>
+      <li>Enter business_introduction in Template name.</li>
+      <li>Choose English (UK), or your message’s language.</li>
+      <li>Prepare your message using your own business name.</li>
+      <li>Read and copy your message.</li>
+      <li>Paste it into Body on Meta. Leave optional sections blank.</li>
+      <li>Check the preview and select Submit for review.</li>
+      <li>Check your template’s status. In review means wait. Active or Approved means contact Intech for the next step.</li>
+    </ol>
+    <p><a href="assets/media/intech-whatsapp-walkthrough.mp4" target="_blank" rel="noopener">Watch the Intech overview</a> · <a href="mailto:support@intechgroup.co.uk">Ask Intech for help</a></p>
+    <noscript><p>These written steps work with JavaScript turned off.</p></noscript>
+  </section>
+</main>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="dialog-header"><h2 id="help-title">Help with this step</h2><button class="close-button" id="close-help" type="button" aria-label="Close help">Close ×</button></div>
+  <div class="dialog-body">
+    <section class="context-help"><h3 id="help-step-title"></h3><div id="help-content"></div><div id="help-shortcuts"></div></section>
+    <p class="contact-help">Need a hand? <a href="mailto:support@intechgroup.co.uk?subject=Help%20with%20WhatsApp%20templates">Email Intech</a> or call <a href="tel:+442380242525">023 8024 2525</a>.</p>
   <details class="video-guide" id="video-guide">
-    <summary><span class="video-summary-title"><span class="play-icon" aria-hidden="true"></span>Prefer to watch first?</span><span class="video-summary-meta">1 minute 21 seconds <span aria-hidden="true">·</span> Optional</span></summary>
+    <summary><span class="video-summary-title"><span class="play-icon" aria-hidden="true"></span>Watch the short overview</span><span class="video-summary-meta">1:21</span></summary>
     <div class="video-content">
-      <div class="video-introduction"><div><p class="eyebrow">YOUR INTECH WALKTHROUGH</p><h2 id="video-heading">See each step, then try it yourself.</h2><p>Silent · on-screen instructions. Follow the reference screens, then use your own business details in Meta.</p></div><span class="video-length">1:21<br><small>Intech walkthrough</small></span></div>
+      <p id="video-heading" class="video-simple-intro">A quick overview. Silent, with instructions on the screen.</p>
       <div class="video-shell" id="video-shell" aria-labelledby="video-heading">
         <div class="video-poster" id="video-poster">
           <img class="video-poster-image" src="assets/media/intech-whatsapp-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          <span class="video-poster-duration">1:21</span>
+
           <div class="video-poster-action"><button class="button primary" type="button" id="load-video" aria-describedby="video-reference-note" hidden><span class="play-icon" aria-hidden="true"></span>Play Intech walkthrough</button><noscript><a class="button primary" href="assets/media/intech-whatsapp-walkthrough.mp4" target="_blank" rel="noopener noreferrer">Open Intech walkthrough</a></noscript></div>
         </div>
         <div id="video-player" hidden></div>
@@ -71,8 +86,8 @@
         <p class="video-current-label" id="video-current-position">Scene 1 of 10 · 0:00–0:08</p>
         <div aria-live="polite" aria-atomic="true"><h3 id="video-current-heading">Open WhatsApp Manager</h3><p id="video-current-instruction">Open WhatsApp Manager with the button in this guide. Sign in using your business Meta account, and keep both tabs open.</p></div>
       </section>
-      <p class="video-credit" id="video-reference-note">An original Intech walkthrough using genuine reference screenshots and clearly labelled example cards. Your Meta menus may look slightly different.</p>
-      <div class="video-help-links"><a id="video-external" href="assets/media/intech-whatsapp-walkthrough.mp4" target="_blank" rel="noopener noreferrer">Open video in a new tab <span class="icon-external" aria-hidden="true"></span></a><a href="#fallback" id="return-to-guide">Continue with the steps <span aria-hidden="true">↓</span></a></div>
+      <p class="video-credit" id="video-reference-note">Reference screens show the whole task. Follow the guide at your own pace.</p>
+      <div class="video-help-links"><a id="video-external" href="assets/media/intech-whatsapp-walkthrough.mp4" target="_blank" rel="noopener noreferrer">Open video in a new tab <span class="icon-external" aria-hidden="true"></span></a><a href="#fallback" id="return-to-guide">Return to my step <span aria-hidden="true">↓</span></a></div>
       <details class="video-transcript" id="video-transcript"><summary>Read the written walkthrough</summary><ol>
           <li><span class="video-transcript-time">0:00–0:08</span><div><strong>Open WhatsApp Manager</strong><p>Open WhatsApp Manager with the button in this guide. Sign in using your business Meta account, and keep both tabs open.</p></div></li>
           <li><span class="video-transcript-time">0:08–0:15</span><div><strong>Choose your business account</strong><p>Choose the existing WhatsApp account for your business. Use the account that Intech has already connected to Wildix.</p></div></li>
@@ -87,66 +102,19 @@
         </ol><p class="video-transcript-note">The video shows reference screens. Complete each action in your own WhatsApp Manager account, using the interactive steps below.</p></details>
     </div>
   </details>
-  <div id="storage-notice" class="notice" role="status" hidden></div>
-  <div id="application" hidden>
-    <div class="journey-bar"><div><strong id="journey-count">Step 1 of 9</strong><span id="completed-count">0 steps marked done</span></div><span class="save-note" id="save-note">Progress saved on this device</span></div>
-    <progress id="progress" value="0" max="9" aria-label="Steps marked done"></progress>
-    <div class="guide-layout">
-      <aside class="rail"><p class="eyebrow">YOUR WALKTHROUGH</p><nav aria-label="Guide steps"><ol id="steps-list"></ol></nav><div class="rail-help"><strong>A little help, whenever you need it.</strong><a href="tel:+442380242525">023 8024 2525</a><a href="mailto:support@intechgroup.co.uk">Email Intech Support <span class="icon-external" aria-hidden="true"></span></a></div></aside>
-      <div class="guide-main">
-        <div class="mobile-step-picker"><label for="step-picker">Jump to a step</label><select id="step-picker"></select></div>
-        <article class="step-card">
-          <div class="step-content" id="step-content">
-            <div class="step-meta"><span id="step-tag">01 / 09</span><span id="phase-tag">GET CONNECTED</span></div>
-            <h2 id="step-title" tabindex="-1"></h2>
-            <p class="step-lead" id="step-lead"></p>
-            <ol class="instructions" id="instructions"></ol>
-            <div id="step-action"></div>
-            <div id="step-tip" class="tip" hidden></div>
-            <div id="visual"></div>
-            <div class="expect"><span class="expect-icon" aria-hidden="true">✓</span><p><strong>What you should see</strong><span id="expected-result"></span></p></div>
-            <div id="activity"></div>
-            <details class="step-help" id="step-help"><summary>My screen looks different / I need help</summary><div id="help-content"></div><a href="mailto:support@intechgroup.co.uk?subject=Help%20with%20WhatsApp%20templates">Ask Intech for help <span class="icon-external" aria-hidden="true"></span></a></details>
-          </div>
-          <div class="step-footer">
-            <label class="task-check" id="completion-wrap"><input id="complete-step" type="checkbox"><span id="completion-label"></span></label>
-            <div class="step-navigation"><button class="button quiet" id="back" type="button">← Back</button><span id="navigation-note">Tick when done, or browse ahead.</span><button class="button primary" id="next" type="button">Next step →</button></div>
-          </div>
-        </article>
-        <p class="small-guidance">Screenshots show a public example account. Yours may look slightly different. Follow the button names and use your own business details.</p>
-      </div>
-    </div>
+
+    <details class="help-fold"><summary>Go to a different step</summary><div class="jump-controls"><label class="sr-only" for="step-picker">Choose a step</label><select id="step-picker"></select><button class="button quiet" id="jump-step" type="button">Go</button></div></details>
+    <details class="help-fold source-details"><summary>About this guide</summary><p>Checked on 7th December 2026. The guide is for an existing WhatsApp Business account connected to Wildix. Meta may change its menus. The screenshots are genuine public reference images, hosted with this website so they do not rely on another site loading.</p><ul id="source-list"><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview" target="_blank" rel="noopener noreferrer">Meta template documentation</a></li><li><a href="https://wildix.atlassian.net/wiki/spaces/DOC/pages/647299088" target="_blank" rel="noopener noreferrer">Wildix WhatsApp integration documentation</a></li></ul><p>Screenshot credits: Serviceform and DoubleTick. Images remain unchanged; the guide zooms into the relevant controls. The full originals are available below. Meta and WhatsApp are their respective owners’ trademarks. Intech provides this learning guide independently.</p><p>Your place and message draft are saved in this browser. “Clear saved draft” clears them. The guide has no analytics or account connection. The optional Intech video is hosted with this guide and loads when you select Play Intech walkthrough. Nothing in this guide sends a message to a customer.</p><p>Original reference images: <a href="assets/screenshots/whatsapp-templates.jpg" target="_blank" rel="noopener">Templates</a> · <a href="assets/screenshots/whatsapp-category.jpg" target="_blank" rel="noopener">Category</a> · <a href="assets/screenshots/whatsapp-name-language.png" target="_blank" rel="noopener">Name and language</a> · <a href="assets/screenshots/whatsapp-editor.jpg" target="_blank" rel="noopener">Editor</a>.</p></details>
+    <details class="help-fold"><summary>Saved place and draft</summary><p id="save-note">Your place and message draft are saved on this device.</p><p><button class="text-button" id="reset" type="button">Clear saved draft and start again</button></p></details>
+    <p class="build-label" id="build-label">Intech guide 8.0</p>
   </div>
-  <section id="fallback" class="fallback-card">
-    <h2>The steps at a glance</h2>
-    <p>The interactive guide is loading. If it does not appear, these instructions and the direct links still work.</p>
-    <ol>
-      <li><a href="https://business.facebook.com/wa/manage/home/" target="_blank" rel="noopener noreferrer">Open WhatsApp Manager</a> and sign in with your business Meta account.</li>
-      <li>Select the WhatsApp account connected to Wildix.</li>
-      <li><a href="https://business.facebook.com/latest/whatsapp_manager/message_templates" target="_blank" rel="noopener noreferrer">Open Message templates</a>, then Manage templates if shown.</li>
-      <li>Select Create template.</li>
-      <li>Choose the category that matches your message. This guide uses Marketing. Ask Intech about service updates before submitting.</li>
-      <li>Enter a name in lowercase with underscores, then choose the language.</li>
-      <li>Write your message in Body. Leave optional sections blank for a simple first template.</li>
-      <li>Check the preview, then select Submit for review on Meta.</li>
-      <li>Return to the templates list and check the status. Active / Approved means it has passed review. In review / Pending means wait. Contact Intech for the next Wildix step.</li>
-    </ol>
-    <noscript><p>JavaScript is turned off in this browser. The steps above remain available.</p></noscript>
-  </section>
-  <footer class="site-footer">
-    <div class="footer-brand-row"><img class="footer-logo" src="assets/brand/intech-logo-white.png" alt="Intech · Telecom · I.T. · Mobile" width="500" height="186"><p class="footer-tagline">Your Technology. Simplified.<span>Clear guidance from the team you know.</span></p><div class="footer-contact"><a href="tel:+442380242525">023 8024 2525</a><a href="mailto:support@intechgroup.co.uk">Email Intech Support</a></div></div>
-    <div class="footer-top"><span><strong>Intech Learning Centre</strong> · <span id="build-label">Guide 7.0</span></span><button class="text-button" id="reset" type="button" hidden>Start again</button></div>
-    <details class="source-details"><summary>About this guide, screenshots and sources</summary><p>Checked on 7th December 2026. The guide is for an existing WhatsApp Business account connected to Wildix. Meta may change its menus. The screenshots are genuine public reference images, hosted with this website so they do not rely on another site loading.</p><ul id="source-list"><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview" target="_blank" rel="noopener noreferrer">Meta template documentation</a></li><li><a href="https://wildix.atlassian.net/wiki/spaces/DOC/pages/647299088" target="_blank" rel="noopener noreferrer">Wildix WhatsApp integration documentation</a></li></ul><p>Screenshot credits: Serviceform and DoubleTick. Images remain unchanged; the guide zooms into the relevant controls. The full original is available in the image viewer. Meta and WhatsApp are their respective owners’ trademarks. Intech provides this learning guide independently.</p><p>Only your progress and practice draft are saved in this browser. “Start again” clears them. The guide has no analytics or account connection. The optional Intech video is hosted with this guide and loads when you select Play Intech walkthrough. Nothing in this guide sends a message to a customer.</p></details>
-  </footer>
-</main>
-<dialog id="image-dialog" aria-labelledby="image-dialog-title">
-  <div class="dialog-heading"><div><span class="eyebrow">REFERENCE SCREENSHOT</span><h2 id="image-dialog-title">WhatsApp Manager</h2></div><button class="button quiet" id="close-image" type="button" aria-label="Close screenshot">Close ×</button></div>
-  <div class="zoom-toolbar"><button class="button quiet" id="zoom-out" aria-label="Zoom out" type="button">−</button><output id="zoom-label" aria-live="polite">Fit</output><button class="button quiet" id="zoom-in" aria-label="Zoom in" type="button">+</button><button class="button quiet" id="zoom-fit" type="button">Fit screen</button><button class="button quiet" id="zoom-actual" type="button">Actual size</button></div>
-  <p class="zoom-hint">Zoom in to read the text. Swipe or scroll to move around the image.</p>
-  <div class="image-viewport" id="image-viewport" tabindex="0" role="region" aria-label="Scrollable screenshot"><img id="full-image" alt=""></div>
-  <p class="image-credit" id="image-credit"></p>
 </dialog>
-<dialog id="reset-dialog" aria-labelledby="reset-title"><div class="reset-content"><h2 id="reset-title">Start again?</h2><p>This clears the saved progress and practice draft on this device. It does not change anything in Meta.</p><div class="reset-buttons"><button class="button quiet" id="cancel-reset" type="button">Keep my progress</button><button class="button primary" id="confirm-reset" type="button">Clear and restart</button></div></div></dialog>
+<dialog id="image-dialog" aria-labelledby="image-dialog-title">
+  <div class="dialog-header"><h2 id="image-dialog-title">Example screen</h2><button class="close-button" id="close-image" type="button" aria-label="Close picture">Close ×</button></div>
+  <div class="image-dialog-body" id="image-detail"></div>
+  <p class="image-note">Example screen. Use the matching control on Meta.</p>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><div class="dialog-body"><h2 id="reset-title">Clear your saved draft?</h2><p>This clears your place and message on this device. It does not change anything on Meta.</p><div class="reset-buttons"><button class="button quiet" id="cancel-reset" type="button">Keep my draft</button><button class="button primary" id="confirm-reset" type="button">Clear and start again</button></div></div></dialog>
 <div id="announcement" class="sr-only" aria-live="polite" role="status"></div>
 </body>
 </html>

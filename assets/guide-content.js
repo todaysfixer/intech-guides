@@ -1,6 +1,6 @@
 /* Content checked against the linked Meta and Wildix documentation. */
 window.INTECH_GUIDE_DATA = Object.freeze({
-  version: '7.0',
+  version: '8.0',
   reviewed: '7th December 2026',
   managerUrl: 'https://business.facebook.com/wa/manage/home/',
   templatesUrl: 'https://business.facebook.com/latest/whatsapp_manager/message_templates',
@@ -37,181 +37,169 @@ window.INTECH_GUIDE_DATA = Object.freeze({
   ],
   steps: [
     {
-      id: 'login',
-      short: 'Open and sign in',
-      title: 'Open WhatsApp Manager',
-      lead: 'Use the button to open WhatsApp Manager in a new tab.',
-      actions: [
-        'If Meta asks you to sign in, use the account you already use for your business.',
-        'Complete any security check on the Meta website.',
-        'Return to this guide once you are signed in.'
+      "id": "login",
+      "short": "Sign in",
+      "title": "Sign in to WhatsApp Manager",
+      "lead": "Open WhatsApp Manager and sign in with the account you use to manage your business.",
+      "where": "Meta",
+      "help": [
+        "Already signed in? Continue when you can see WhatsApp Manager or a choice of business accounts.",
+        "If you cannot sign in, use Meta's password recovery option.",
+        "Complete security checks on the official Meta website, and keep your password and security codes there.",
+        "Keep Meta and this guide open so you can move between them."
       ],
-      expect: 'You should see WhatsApp Manager or a choice of business accounts.',
-      help: [
-        'Already signed in? You may go straight to WhatsApp Manager.',
-        'If you cannot sign in, use the password recovery option on Meta.',
-        'Keep your password and security codes on the official Meta website. This guide never asks for them.'
-      ],
-      complete: 'I am signed in to Meta.',
-      tip: 'Keep both tabs open: WhatsApp Manager to do the task, and this guide to see the next step.'
+      "nextLabel": "I am signed in"
     },
     {
-      id: 'account',
-      short: 'Choose your account',
-      title: 'Choose your WhatsApp account',
-      lead: 'Check that the account name belongs to your business.',
-      actions: [
-        'Look for the account selector near the top of the page.',
-        'If needed, open it and choose the existing WhatsApp account connected to Wildix.'
+      "id": "account",
+      "short": "Choose your account",
+      "title": "Choose your business account",
+      "lead": "Choose your existing WhatsApp account from the menu at the top right.",
+      "where": "Meta",
+      "help": [
+        "If your business is missing, check that you used the correct Meta login.",
+        "Ask the person who manages your Meta business account to check your access.",
+        "Use the existing WhatsApp account connected to Wildix. There is no need to create another account or change your number."
       ],
-      expect: 'Your business account should be selected before you create a template.',
-      help: [
-        'If your business is missing, check that you used the correct Meta login.',
-        'Ask the person who manages your Meta business account to check your access.',
-        'Use the existing connected account. There is no need to create another account or change your number.'
-      ],
-      complete: 'I have selected the correct WhatsApp account.',
-      image: 'list',
-      caption: 'Public example of WhatsApp Manager. Look for your own account name; the example business is not yours.'
+      "nextLabel": "My business is selected"
     },
     {
-      id: 'templates',
-      short: 'Find your templates',
-      title: 'Open your message templates',
-      lead: 'Use the templates shortcut, or find Message templates in the menu.',
-      actions: [
-        'If the menu has a Message templates section, open it.',
-        'Choose Manage templates if that option appears.'
+      "id": "templates",
+      "short": "Open templates",
+      "title": "Open your templates",
+      "lead": "Open Message templates, then choose Manage templates if it appears.",
+      "where": "Meta",
+      "help": [
+        "Some layouts place Message templates under Account tools.",
+        "If you cannot find the menu, use the direct templates shortcut in this Help panel.",
+        "If the shortcut opens a different business, choose your business again at the top right.",
+        "An empty list is normal if you have not created any templates yet."
       ],
-      expect: 'You should see a list of templates, or an empty list if this is your first one.',
-      help: [
-        'Some layouts place Message templates under Account tools.',
-        'If the shortcut selects the wrong account, use the account selector again.',
-        'The words on Meta may move or change slightly. Look for Message templates or Manage templates.'
-      ],
-      complete: 'I can see the templates page.',
-      image: 'list',
-      caption: 'Public reference screenshot of the templates page. Your list and menu layout may differ.'
+      "nextLabel": "I can see the templates"
     },
     {
-      id: 'create',
-      short: 'Create a template',
-      title: 'Click Create template',
-      lead: 'Look near the top right of the templates page.',
-      actions: [
-        'Click Create template or Create message template.',
-        'If Meta offers a choice, choose a new or blank template.'
+      "id": "create",
+      "short": "Start a template",
+      "title": "Start a new template",
+      "lead": "Select Create template near the top right.",
+      "where": "Meta",
+      "help": [
+        "The button may say Create message template. Choose a new or blank template if Meta asks.",
+        "If you are in Template library, return to Manage templates.",
+        "If the button is missing or unavailable, ask the person who manages your Meta account to check your access."
       ],
-      expect: 'The template creator should open and ask what type of message you want to create.',
-      help: [
-        'If you are in Template library, return to Manage templates.',
-        'If Create template is missing or unavailable, ask your business administrator to check your permissions.'
-      ],
-      complete: 'I have opened the template creator.',
-      image: 'list',
-      caption: 'Find the Create template button on the real Meta page. This screenshot is a public example.'
+      "nextLabel": "The new template is open"
     },
     {
-      id: 'category',
-      short: 'Choose the category',
-      title: 'Choose the right category',
-      lead: 'For the business introduction example in this guide, choose Marketing.',
-      actions: [
-        'Choose the category that matches the message you actually want to send.',
-        'For our Marketing example, choose Custom or Default if Meta asks for a template type.',
-        'Click Next or Continue when shown.'
+      "id": "category",
+      "short": "Choose Marketing",
+      "title": "Choose Marketing",
+      "lead": "Choose Marketing, select Custom or Default if shown, then select Next on Meta.",
+      "where": "Meta",
+      "help": [
+        "Marketing is the category for the business introduction in this guide.",
+        "Custom may be called Default, and Next may be called Continue.",
+        "Wildix documents support for Marketing templates. Ask Intech to confirm the category and support for reminders or other service messages.",
+        "Authentication is for verification codes. Meta may change a category or reject a template if the wording does not match."
       ],
-      expect: 'You should be able to enter your template name, language and message.',
-      help: [
-        'Marketing covers introductions, offers and other promotional messages.',
-        'Utility covers specific service updates, such as appointment reminders. Ask Intech to confirm support for your setup before submitting one.',
-        'Authentication is for verification codes. Meta may change a category or reject a template if the wording does not match.'
-      ],
-      complete: 'I have selected the right category for my message.',
-      tip: 'Wildix documents support for Marketing templates. For appointment reminders or other service updates, check the category and compatibility with Intech first.',
-      image: 'category',
-      caption: 'Public reference screenshot of the category choices. Use the category that fits your own message.'
+      "nextLabel": "Marketing is selected"
     },
     {
-      id: 'name',
-      short: 'Name and language',
-      title: 'Name your template',
-      lead: 'Give the template a short name so you can find it again.',
-      actions: [
-        'For this example, enter business_introduction.',
-        'Use lowercase letters, numbers and underscores. Use an underscore instead of a space.',
-        'Choose English (UK), or the language you will write your message in.'
+      "id": "name",
+      "short": "Template name",
+      "title": "Name your template",
+      "lead": "Copy the name below into Template name on Meta.",
+      "where": "Meta",
+      "help": [
+        "Use lowercase letters, numbers and underscores, without spaces.",
+        "If the name and language are already used, choose another name or add _2 to the end.",
+        "The name shown here is saved in this guide. Enter the same name on Meta."
       ],
-      expect: 'The name and language should appear without a warning.',
-      help: [
-        'If the name is rejected, check for spaces or capital letters.',
-        'If that name and language are already in use, choose another name.',
-        'Choosing a language does not translate your message. Write the message in the language you select.'
-      ],
-      complete: 'I have entered the template name and language in Meta.',
-      image: 'name',
-      caption: 'Look for Template name and language. The screenshot uses another example name.'
+      "nextLabel": "I have entered the name"
     },
     {
-      id: 'message',
-      short: 'Write the message',
-      title: 'Write your message',
-      lead: 'Find the Body box. This is the message your customer will read.',
-      actions: [
-        'Write your message, or adapt the example below and copy it into Meta.',
-        'Replace the example business name with your own.',
-        'For your first template, leave optional headers, footers, buttons and variables blank.'
+      "id": "language",
+      "short": "Language",
+      "title": "Choose the language",
+      "lead": "Choose the language shown below in Meta's Language field.",
+      "where": "Meta",
+      "help": [
+        "English (UK) is the default for this example. If you already chose another language, keep that choice when it matches your message.",
+        "Choose English if English (UK) is not listed.",
+        "Choosing a language does not translate the message. Write the message in the language you select."
       ],
-      expect: 'Your wording should appear in the message preview in Meta.',
-      help: [
-        'The Body can contain up to 1,024 characters. A short, clear message is easier to read.',
-        'If you add variables, Meta will ask for example values. Use fictional examples, not customer details.',
-        'The example is a Marketing message. Only send it to people who have agreed to receive those messages, and honour requests to stop.'
-      ],
-      complete: 'I have entered my message in Meta and checked the preview.',
-      tip: 'The practice editor helps you prepare your wording. You still need to paste the finished message into Meta.',
-      image: 'editor',
-      caption: 'Public example of the message editor. The Body field and preview are the parts you need for a simple text template.'
+      "nextLabel": "I have chosen the language"
     },
     {
-      id: 'submit',
-      short: 'Submit for review',
-      title: 'Send it to Meta for review',
-      lead: 'Read the preview once more, then submit your template on the Meta website.',
-      actions: [
-        'Check the business name, wording, language and category.',
-        'Complete any required sample fields or fix any warnings.',
-        'Click Submit or Submit for review. Confirm if Meta asks.'
+      "id": "business",
+      "short": "Business name",
+      "title": "Add your business name",
+      "lead": "Enter the business name you want customers to see.",
+      "where": "This guide",
+      "help": [
+        "The example uses this name in place of [your business].",
+        "If you have changed the wording, check the business name in the message before copying.",
+        "Your practice draft is saved in this browser. Keep customer and patient information out of it."
       ],
-      expect: 'Meta should confirm the submission or show the template as in review.',
-      help: [
-        'If Submit is unavailable, look for a missing required field or a warning.',
-        'If you used variables or media, Meta may ask for samples before you can submit.',
-        'Submitting a template requests approval. It does not send a message to a customer.'
-      ],
-      complete: 'I have submitted my template on Meta.',
-      image: 'editor',
-      caption: 'Look for Submit or Submit for review in the real editor. The public example may use a slightly different layout.'
+      "nextLabel": "My business name is correct"
     },
     {
-      id: 'status',
-      short: 'Check the status',
-      title: 'Check the approval status',
-      lead: 'Return to your templates and find the name you created.',
-      actions: [
-        'Look at the status beside your template.',
-        'Choose the matching status below to see what to do next.'
+      "id": "message",
+      "short": "Copy your message",
+      "title": "Check your message",
+      "lead": "Make any changes, then select Copy & next.",
+      "where": "This guide",
+      "help": [
+        "The Body can contain up to 1,024 characters. A short message is easier to read.",
+        "This first template uses plain text. Wildix advises that emojis sent to WhatsApp are not supported.",
+        "No variables are needed for this example. If you add them, Meta asks for sample values; use fictional details.",
+        "This is a Marketing message. Send it only to people who agreed to receive these messages, and honour requests to stop.",
+        "The guide does not process STOP replies. Your team must act on them."
       ],
-      expect: 'The status should tell you whether Meta is still reviewing the template, has approved it, or needs changes.',
-      help: [
-        'Meta says a review can take up to 24 hours. You can leave this guide and return later.',
-        'Active - Quality pending means the template is approved. It is different from In review.',
-        'For Rejected, Paused or Disabled, open the template to read the reason and contact Intech if you need help.'
+      "nextLabel": "I have copied the message"
+    },
+    {
+      "id": "paste",
+      "short": "Paste into Meta",
+      "title": "Paste the message into Meta",
+      "lead": "Click Body on Meta, then paste your copied message.",
+      "where": "Meta",
+      "help": [
+        "Click in Body and press Ctrl+V on Windows or Command+V on Mac. On a phone, touch and hold, then choose Paste.",
+        "Leave optional headers, footers and buttons blank for this first template.",
+        "Check the preview on Meta to make sure the wording and business name are correct."
       ],
-      complete: 'I have checked my template status in Meta.',
-      tip: 'Once your template is active or approved, Intech can confirm it is available in Wildix and show you how to send it.',
-      image: 'list',
-      caption: 'Find your template and read its status. The statuses in this reference screenshot belong to example templates.'
+      "nextLabel": "I have pasted my message"
+    },
+    {
+      "id": "submit",
+      "short": "Submit for review",
+      "title": "Submit your template",
+      "lead": "Check your business name, message, language and category, then select Submit for review.",
+      "where": "Meta",
+      "help": [
+        "The button may say Submit. Confirm if Meta asks.",
+        "If the button is unavailable, look for a missing required field or a warning.",
+        "If you added variables or media, Meta may ask for samples before you can submit.",
+        "Submitting requests approval from Meta. It does not send a message to a customer."
+      ],
+      "nextLabel": "I have submitted the template"
+    },
+    {
+      "id": "status",
+      "short": "Check the status",
+      "title": "Check your status",
+      "lead": "Find your template and choose the status you see on Meta.",
+      "where": "Meta",
+      "help": [
+        "Meta says a review can take up to 24 hours. You can return to this guide later.",
+        "Active - Quality pending means the template is approved. It is different from In review.",
+        "For Rejected, Paused or Disabled, open the template to read the reason and contact Intech if you need help.",
+        "Once the template is active or approved, Intech can confirm it is available in Wildix and show you how to send it.",
+        "Choose the status you see on Meta. Completing this guide does not confirm approval.",
+        "If you have not submitted your template, select Back to return to the submission step."
+      ],
+      "nextLabel": "I have checked the status"
     }
   ]
 });

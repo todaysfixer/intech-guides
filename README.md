@@ -1,77 +1,93 @@
 # Intech WhatsApp template guide
 
-An interactive, beginner-friendly guide for an existing WhatsApp Business account connected to Wildix.
+**Live:** https://todaysfixer.github.io/intech-guides/
 
-**Live website:** https://todaysfixer.github.io/intech-guides/
+## Version 8.0
 
-## Version 7.0
+A simple guide for a business introduction template, using an existing WhatsApp account that Intech has connected to Wildix. The page opens directly on the current task. Twelve short screens separate signing in, choosing the account, creating the template, preparing the message and checking the result.
 
-Published from the root of the `main` branch on GitHub Pages. There is no build step. The guide, original brand assets, fonts, screenshots and original Intech video are served locally. The video player and media source are created only after an explicit Play Intech walkthrough click.
+The normal view contains one heading, one short instruction, one useful picture or working field, and navigation. There is no landing page, permanent step list, practice quiz, clickable screenshot exercise, duplicate message preview or completion checklist. The progress indicator shows the current place, not verified completion or Meta approval.
 
-- `index.html`: accessible page structure and no-JavaScript instructions.
-- `assets/guide-content.js`: the nine steps, help text and documentation links.
-- `assets/guide.js`: navigation, saved drafts, practice activities, copying and image viewer.
-- `assets/guide.css`: desktop, tablet, phone and print layouts.
-- `assets/entry.css`: the Start/Continue route, saved-step context and direct Meta shortcut.
-- `assets/brand.css`, `assets/brand/`, `assets/fonts/`: original Intech logos, local Montserrat/Open Sans fonts, font licence and matching website styles.
-- `assets/video.js`, `assets/video.css`: native click-to-play video, readable scene instructions, a written transcript and a permanent local video link.
-- `assets/media/`: the original 81-second Intech MP4 walkthrough, local poster, optional English WebVTT captions and media provenance.
-- `media-source/`: original storyboard, HTML scene design and reproducible Python/FFmpeg video renderer.
-- `assets/screenshots/`: four unchanged reference screenshots, served by this website.
-- `assets/screenshots/sources.json`: screenshot provenance, dimensions and SHA-256 values.
+The Help button opens contextual instructions, direct Meta shortcuts, contact details, the optional Intech video, a step selector and source information. These remain out of the normal journey. The guide and assets are served from the repository root by GitHub Pages; deployment has no build step.
 
-## Keeping the guide reliable
+## Current application files
 
-Use local, reviewed images. Do not replace them with signed image-proxy URLs or other remote image dependencies. If an image changes, check its crop coordinates in `assets/guide.js`, its alt text and the instruction it illustrates. The image viewer must retain the full original.
+- `index.html`: compact page, help/image/reset dialogs and a usable no-JavaScript fallback.
+- `assets/guide.css`: Intech fonts, colours and responsive task layout. Navigation stays visible at the bottom, including on short phone screens.
+- `assets/guide-content.js`: twelve short instructions, optional help and authoritative source links.
+- `assets/guide.js`: navigation, saved-state migration, useful copy tools, business-name tracking, image enlargement and status outcomes.
+- `assets/video.js`, `assets/video.css`: optional native video within Help, with explicit Play-only loading, local captions, transcript and fallback.
+- `assets/brand/`, `assets/fonts/`: original Intech logos and local fonts with provenance and font licence.
+- `assets/screenshots/`: genuine unchanged public reference images and their provenance.
+- `assets/media/`: the original 81-second Intech MP4, poster, optional English captions and provenance.
+- `media-source/`: original video storyboard, HTML scene design and reproducible Python/FFmpeg renderer.
 
-The screenshots show public example accounts. The guide does not sign in to Meta, submit templates, verify account approval or send messages. Progress is a user-controlled checklist, separate from the status selected at the end. Practice drafts and progress stay in local browser storage; Start again clears them. The guide has no analytics service. The optional native video uses only local media files. The player does not connect to an external video service.
+The earlier standalone `brand.css` and `entry.css` are retained in the repository but are not loaded by V8. The current style entry point is `guide.css`.
 
-Before publishing changes, check every step at 320, 390, 768 and 1365 pixels; confirm all images decode; test draft persistence, copying, screenshot zoom, keyboard navigation, reset and each approval outcome. Check the static fallback with JavaScript disabled. After publishing, verify the live page and all local assets.
+## Normal learner journey
 
-## References
+1. Open WhatsApp Manager and sign in.
+2. Choose the existing business account.
+3. Open Message templates / Manage templates.
+4. Start a new template.
+5. Choose Marketing, then Custom or Default and Next on Meta.
+6. Copy a name into Template name on Meta.
+7. Choose the message language.
+8. Enter the business name in this guide.
+9. Check the prepared message and select Copy & next.
+10. Paste into Body on Meta.
+11. Check and submit the template on Meta.
+12. Choose the status shown on Meta to see the next action.
 
-Guidance reviewed on 7 December 2026 against Meta and Wildix documentation. Source links are also available in the website footer.
+Copy & next advances to the paste instruction only after clipboard success. If the clipboard is unavailable, the text is selected and a clear manual-copy instruction appears. The learner can then confirm that they copied it. Editing the text clears that fallback. A late clipboard result cannot advance a different screen or display success for changed wording.
 
-- [Meta template overview](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
-- [Meta template components](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)
-- [Meta template review](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review)
-- [Wildix WhatsApp integration](https://wildix.atlassian.net/wiki/spaces/DOC/pages/647299088)
-- [Serviceform screenshot source](https://www.serviceform.com/help/article/whatsapp-templates/)
-- [DoubleTick screenshot source](https://learn.doubletick.io/whatsapp-calls/incoming-whatsapp-calling-api-your-complete-guide/how-to-add-a-call-on-whatsapp-cta-button-in-your-message-templates)
+## Saved state and draft safety
 
-Screenshot credits belong to the respective publishers. Meta may change its layout or wording, so the guide includes contextual help and uses button names as well as pictures.
+The local-storage key stays `intech-whatsapp-guide`. Schema 6 saves the stable step ID as well as its index, status choice and draft. Schema-5 positions map to the corresponding new tasks. Existing names, languages, business names, custom wording and name-review state are retained. The old name task maps to the name/language tasks; the old message task resumes at business-name entry or the existing message as appropriate. Earlier completion values are retained for compatibility but are not presented as a checklist or changed by Next.
 
-## Original Intech walkthrough
+The exact inserted business-name span remains tracked. Normal renaming preserves surrounding edits. Manually changed names and other possible old-name mentions are preserved and require a short review before copying. Short names are not replaced throughout unrelated words. Drafts longer than Meta's limit remain stored so the learner can shorten them without losing their work.
 
-The optional 81-second walkthrough is an original, silent Intech instructional sequence using genuine public reference screenshots and clearly labelled example cards. It is described as a reference-screen walkthrough, not a live recording. It contains no supplier promotion. The Body example uses `Hello from [your business].`; screenshot names, accounts and statuses remain unchanged. Existing screenshot provenance stays available in the footer.
+The guide never signs in, submits a template, checks a Meta account or sends a customer message. Status outcomes are based on the learner's selection. Active / Approved leads to Intech for the Wildix next step; In review offers a return check; Rejected / Paused / Disabled leads to the reason and help. Going Back from the status screen returns to submission.
 
-The native HTML video element, MP4 source and optional English WebVTT track are created only when the learner selects **Play Intech walkthrough**. Opening the video section or written transcript does not load or play the video. The explicit Play click requests playback; the browser's native controls remain available. The local poster is displayed before playback. There is no audio track; the video contains on-screen instructions.
+## Pictures and help
 
-The current scene's full instruction updates below the player as playback advances or the learner seeks. A complete collapsed transcript is available without JavaScript. The permanent **Open video in a new tab** link points to the local MP4 and remains available if playback is blocked or unsupported. Loading and playback failures are explained in the player status.
+Small static crops show the genuine account menu, template menu, Create Template, Marketing, Body label and Submit for Review controls. There are no clickable imitation controls. The supplier's example message and promotional preview are excluded from the normal route. Name/language and status screenshots are replaced by readable fields or choices.
 
-Closing the player, collapsing the video section, selecting Start/Continue, or following the direct video link pauses and removes the inline player. These video actions do not change the saved guide step, checklist or practice draft. The native player uses `controls`, `playsinline` and `preload="metadata"`, with no autoplay attribute.
+The crop boxes must not have a layout border or padding: percentage offsets rely on their content aspect ratio. Use an outline for framing. Enlarging opens the same relevant crop; full unchanged originals and source credits remain under About in Help. If a picture fails, the written instruction remains usable.
 
-For changes, test the closed section, open poster and playing states; confirm that no MP4 or VTT request occurs before the Play click. Check keyboard focus, blocked playback, failed media, the permanent fallback link, the transcript and scene changes after seeking. Test phone layout, collapse/close/Start/Continue teardown and preservation of the saved guide state. Verify the 81-second media file and local assets on the deployed page.
+## Optional Intech video
 
-- [Intech brand source](https://www.intechgroup.co.uk/)
+The 81-second silent overview uses genuine public reference screenshots and clearly separate example cards. It contains no promotion for another supplier. All media is local. Opening Help or the video disclosure does not create or play the video; an explicit Play click creates the native player.
 
-## Entry and return journey
+Closing Help, pressing Escape, returning to the guide or navigating to another task pauses/removes the player. The current task and saved draft stay intact. The video includes native controls, optional English captions, readable current-scene instructions, a collapsed transcript and a permanent local MP4 link. The overview describes the same task at a broader level; the written guide separates it into smaller actions.
 
-The primary action starts the guide or continues the saved step. It moves focus to the current instruction without completing a step or resetting any draft. Once all steps are marked done, it offers Review your guide. The direct WhatsApp Manager link remains available as a separate shortcut, beside a visible explanation to make each change on Meta and return to the guide. Starting the guide closes any loaded optional video. With JavaScript disabled, the start link reaches the static instructions.
+## Verification
 
-## Business name in the message editor
+Before publishing, check direct arrival and all tasks at phone and desktop widths. The first instruction and its main action should be visible without an introductory page. On short screens, keep Copy & next and all status choices reachable and clear. Check focus after navigation, real clipboard behaviour and its fallback, old saved-draft migration, renaming around edited messages, all status outcomes, the help/video lifecycle and the no-JavaScript path. After deployment, compare the public files with the tested build and check the live journey.
 
-The editor tracks the exact name span it inserted, so users can add the business name before or after editing their message. Changes update that span without replacing unrelated text. If the user rewrites the name manually, or another old-name mention remains, their text is preserved and a short name check is required before copying. Normal tracked name changes require no extra confirmation. Copy feedback is cleared after edits, including a delayed clipboard response. Existing schema-5 drafts are retained, with safe recovery of older starter drafts and a check for ambiguous custom wording.
+This release was checked at 320 × 568, 390 × 844 and 1365 × 900, with targeted follow-up for the short-phone message and status screens. It also passed saved-draft migration, business-name, clipboard timing/fallback, denied-storage and reset checks. The unchanged video was previously checked for actual H.264 playback, seeking, captions and full screen; its new Help-dialog lifecycle was checked separately.
 
-Validated with actual typing in both orders, renaming, clearing, short names, manual edits, duplicate old-name mentions, reload/navigation, older drafts, clipboard timing and phone layout.
+## Rebuilding the optional video
 
-## Rebuilding the video
-
-The checked-in MP4 is ready for GitHub Pages; deployment needs no renderer. To change the video, update `media-source/walkthrough.json` and `media-source/walkthrough.html`, then use Python 3.10+, Playwright, Chromium and FFmpeg with libx264:
+The checked-in MP4 is ready for GitHub Pages. To change its content, update the source storyboard and HTML, then use Python 3.10+, Playwright, Chromium and FFmpeg with libx264:
 
 ```sh
 python media-source/render_video.py --browser /path/to/chromium --stills-only
 python media-source/render_video.py --browser /path/to/chromium
 ```
 
-The first command produces review stills and the poster/captions. Review every crop before the second command encodes the 1280 × 720 H.264 MP4 with fast-start metadata. The HTML displays the original screenshot pixels in bounded viewports, without changing account names, field contents or statuses. The scene tracker advances gently; there are no simulated clicks or success events. The video contains no audio track. Update the scene timings in the player and written transcript if the storyboard duration changes. Review the output and verify real playback before committing updated media.
+Review every crop first. The renderer creates a 1280 × 720 H.264 MP4 with fast-start metadata and no audio track. Source screenshot text is not rewritten. If scene timings change, update the player instructions and transcript too.
+
+## Sources
+
+Guidance reviewed on 7 December 2026 against the linked Meta and Wildix documentation. The full source list appears in Help → About this guide.
+
+- [Meta template overview](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
+- [Meta template components](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)
+- [Meta template review](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review)
+- [Wildix integration documentation](https://wildix.atlassian.net/wiki/spaces/DOC/pages/647299088)
+- [Serviceform screenshot source](https://www.serviceform.com/help/article/whatsapp-templates/)
+- [DoubleTick screenshot source](https://learn.doubletick.io/whatsapp-calls/incoming-whatsapp-calling-api-your-complete-guide/how-to-add-a-call-on-whatsapp-cta-button-in-your-message-templates)
+- [Intech brand source](https://www.intechgroup.co.uk/)
+
+Meta may change its menus. Optional Help covers wording variations and account access. The guide has no analytics, account connection or external video player.

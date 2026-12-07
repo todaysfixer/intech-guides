@@ -2,6 +2,7 @@
   'use strict';
 
   var section = document.getElementById('video-guide');
+  var helpDialog = document.getElementById('help-dialog');
   var loadButton = document.getElementById('load-video');
   var closeButton = document.getElementById('close-video');
   var player = document.getElementById('video-player');
@@ -16,10 +17,11 @@
   var mediaUrl = 'assets/media/intech-whatsapp-walkthrough.mp4';
   var posterUrl = 'assets/media/intech-whatsapp-poster.jpg';
   var captionsUrl = 'assets/media/intech-whatsapp-walkthrough.vtt';
-  var idleMessage = 'The video loads when you select Play Intech walkthrough.';
-  var playingMessage = 'Silent walkthrough. Use the player controls to pause, seek or view full screen. English captions are optional.';
+  var idleMessage = 'Silent · on-screen instructions.';
+  var playingMessage = 'Pause whenever you need to. English captions are optional.';
   var activeVideo = null;
   var activeScene = -1;
+  var returnToStepOnClose = false;
   // These boundaries match the original 81-second Intech storyboard and VTT.
   var scenes = [
     { start: 0, end: 8, heading: 'Open WhatsApp Manager', instruction: 'Open WhatsApp Manager with the button in this guide. Sign in using your business Meta account, and keep both tabs open.' },
@@ -28,7 +30,7 @@
     { start: 22, end: 28, heading: 'Select Create template', instruction: 'Select Create template. Choose a new or blank template if Meta asks.' },
     { start: 28, end: 36, heading: 'Choose Marketing', instruction: 'Choose Marketing for this business introduction example. Choose Custom or Default if shown, then select Next.' },
     { start: 36, end: 44, heading: 'Name your template', instruction: 'Enter business_introduction as the name. Choose English UK, or the language you are writing in.' },
-    { start: 44, end: 54, heading: 'Write in Body', instruction: 'Write your message in Body using your own business name. The video shows the opening line, “Hello from [your business].” Adapt the full message in the editable guide below. Leave headers, footers, buttons and variables blank for this first template.' },
+    { start: 44, end: 54, heading: 'Write in Body', instruction: 'Write your message in Body using your own business name. The video shows the opening line, “Hello from [your business].” Adapt the full message in the guide. Leave headers, footers, buttons and variables blank for this first template.' },
     { start: 54, end: 63, heading: 'Check, then submit', instruction: 'Check your name, wording, language and category. Then select Submit for review on Meta. This does not send a customer message.' },
     { start: 63, end: 73, heading: 'Check status', instruction: 'Return to your templates. In review means wait. Active, including Quality pending, means approved. If rejected, read Meta’s reason.' },
     { start: 73, end: 81, heading: 'Once Meta approves', instruction: 'Once approved, contact Intech. We can help check the template in Wildix and arrange your sending walkthrough.' }
@@ -67,6 +69,29 @@
     activeScene = -1;
     status.textContent = idleMessage;
     if (restoreFocus && section.open) loadButton.focus({ preventScroll: true });
+  }
+
+  function closeOverview() {
+    closePlayer(false);
+    section.open = false;
+  }
+
+  function focusCurrentStep() {
+    var title = document.getElementById('step-title');
+    if (!title) return;
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  }
+
+  function closeHelp(returnToStep) {
+    closeOverview();
+    if (helpDialog && helpDialog.open && typeof helpDialog.close === 'function') {
+      returnToStepOnClose = returnToStep;
+      helpDialog.close();
+    } else {
+      if (helpDialog) helpDialog.removeAttribute('open');
+      if (returnToStep) focusCurrentStep();
+    }
   }
 
   loadButton.addEventListener('click', function () {
@@ -120,7 +145,7 @@
     video.addEventListener('ended', function () {
       if (!isCurrent()) return;
       updateScene(video.currentTime);
-      status.textContent = 'Walkthrough complete. Continue with the nine steps using your own business details.';
+      status.textContent = 'Walkthrough complete. Continue with the guide using your own business details.';
     });
 
     player.replaceChildren(video);
@@ -148,33 +173,47 @@
     if (event.target === section && !section.open) closePlayer(false);
   });
 
+  if (helpDialog) {
+    helpDialog.addEventListener('cancel', function () {
+      returnToStepOnClose = false;
+      closeOverview();
+    });
+    helpDialog.addEventListener('close', function () {
+      // A close event from a previous opening must not affect a reopened dialog.
+      if (helpDialog.open) return;
+      closeOverview();
+      if (returnToStepOnClose) {
+        returnToStepOnClose = false;
+        focusCurrentStep();
+      }
+    });
+  }
+
+  document.addEventListener('intech:navigate', function () {
+    if (helpDialog && helpDialog.open) closeHelp(true);
+    else closeOverview();
+  });
+
   var watchLink = document.getElementById('watch-shortcut');
   if (watchLink) watchLink.addEventListener('click', function (event) {
     event.preventDefault();
+    returnToStepOnClose = false;
+    if (helpDialog && !helpDialog.open) {
+      if (typeof helpDialog.showModal === 'function') helpDialog.showModal();
+      else helpDialog.setAttribute('open', '');
+    }
     section.open = true;
     section.scrollIntoView({ block: 'start', behavior: 'auto' });
     (activeVideo || loadButton).focus({ preventScroll: true });
   });
 
-  var startLink = document.getElementById('start-guide');
-  if (startLink) startLink.addEventListener('click', function () {
-    closePlayer(false);
-    section.open = false;
-  });
   var returnLink = document.getElementById('return-to-guide');
   if (returnLink) returnLink.addEventListener('click', function (event) {
-    closePlayer(false);
-    section.open = false;
-    var title = document.getElementById('step-title');
-    var application = document.getElementById('application');
-    if (!title || !application || application.hidden) return;
     event.preventDefault();
-    title.focus({ preventScroll: true });
-    document.getElementById('step-content').scrollIntoView({ block: 'start', behavior: 'auto' });
+    closeHelp(true);
   });
   var externalLink = document.getElementById('video-external');
   if (externalLink) externalLink.addEventListener('click', function () { closePlayer(false); });
-  var resetButton = document.getElementById('reset');
-  if (resetButton) resetButton.addEventListener('click', function () { closePlayer(false); });
+  status.textContent = idleMessage;
   loadButton.hidden = false;
 }());

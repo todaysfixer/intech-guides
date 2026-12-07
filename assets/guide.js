@@ -8,26 +8,25 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var announce = function (s) { $('announcement').textContent = s; };
   var storageWorking = true;
+  var bodyActionComplete = false;
+  var copyFallback = false;
+  var activeImage = null;
+  var imageOpener = null;
   var sources = {
-    list: { path: 'assets/screenshots/whatsapp-templates.jpg', width: 3360, height: 1924, source: 'Serviceform', page: 'https://www.serviceform.com/help/article/whatsapp-templates/', alt: 'WhatsApp Manager templates list in a public test account. The account selector is at the top right; Manage templates is on the left and Create Template is above the list.' },
-    category: { path: 'assets/screenshots/whatsapp-category.jpg', width: 3360, height: 1924, source: 'Serviceform', page: 'https://www.serviceform.com/help/article/whatsapp-templates/', alt: 'WhatsApp Manager template setup with Marketing and Custom selected and the Next button highlighted.' },
-    name: { path: 'assets/screenshots/whatsapp-name-language.png', width: 1125, height: 641, source: 'DoubleTick', page: 'https://learn.doubletick.io/whatsapp-calls/incoming-whatsapp-calling-api-your-complete-guide/how-to-add-a-call-on-whatsapp-cta-button-in-your-message-templates', alt: 'The template name and language fields highlighted in WhatsApp Manager. The public example uses book_a_slot and English.' },
-    editor: { path: 'assets/screenshots/whatsapp-editor.jpg', width: 1892, height: 992, source: 'Serviceform', page: 'https://www.serviceform.com/help/article/whatsapp-templates/', alt: 'WhatsApp Manager editor showing a completed example Body, fictional sample values and the enabled Submit for Review button at the bottom right.' }
+    list: { path: 'assets/screenshots/whatsapp-templates.jpg', width: 3360, height: 1924 },
+    category: { path: 'assets/screenshots/whatsapp-category.jpg', width: 3360, height: 1924 },
+    editor: { path: 'assets/screenshots/whatsapp-editor.jpg', width: 1892, height: 992 }
   };
-  // Regions are viewports into the unchanged originals. Full originals remain available.
   var views = {
-    login: { image: 'list', region: [0, 0, 3360, 760], label: 'This is WhatsApp Manager', caption: 'After signing in, look for the WhatsApp Manager heading. This public screenshot shows a test account.' },
-    account: { image: 'list', region: [2500, 0, 860, 195], target: [2695, 28, 590, 78], label: 'Account selector · top right', caption: 'Choose your own business account. The test account in the picture is an example.' },
-    templates: { image: 'list', region: [110, 190, 660, 380], target: [170, 359, 480, 82], label: 'Manage templates · left menu', caption: 'Open Message templates, then Manage templates if shown.' },
-    create: { image: 'list', region: [2420, 90, 940, 300], target: [2962, 226, 295, 85], label: 'Create Template · above the list', caption: 'Select Create Template on Meta. The picture marks the button with a red arrow.' },
-    category: { image: 'category', region: [665, 235, 1810, 600], target: [717, 420, 580, 83], label: 'Marketing → Custom', caption: 'This example selects Marketing and Custom. Your Meta page may call Custom “Default”. Select Next on Meta after choosing.' },
-    name: { image: 'name', region: [264, 163, 861, 151], target: [279, 177, 830, 117], label: 'Template name and language', caption: 'Use business_introduction for the practice example, or a name that suits your own message.' },
-    message: { image: 'editor', region: [388, 338, 1066, 218], target: [410, 389, 1026, 138], label: 'Body · your message goes here', caption: 'Write your own wording. The public example uses a variable; our simple starter message does not need one.' },
-    submit: { image: 'editor', region: [1455, 730, 437, 262], target: [1690, 909, 164, 48], label: 'Submit for Review · bottom right', caption: 'Select this on the real Meta page after checking the preview. Nothing you click in this picture is submitted.' },
-    status: { image: 'list', region: [1685, 375, 405, 330], target: [1775, 427, 265, 180], label: 'Status · beside your template', caption: 'Active means approved. “Quality pending” is different from “In review”. Read your own template’s status.' }
+    account: { image: 'list', region: [2680, 20, 615, 96], width: 520, alt: 'Example WhatsApp Manager account menu. Select your own business account.' },
+    templates: { image: 'list', region: [160, 286, 505, 163], width: 390, alt: 'Message templates menu with Manage templates selected.' },
+    create: { image: 'list', region: [2948, 218, 322, 100], width: 350, alt: 'The Create Template button on Meta.' },
+    category: { image: 'category', region: [708, 410, 600, 100], width: 450, alt: 'The Marketing category on Meta.' },
+    paste: { image: 'editor', region: [400, 350, 260, 46], width: 320, alt: 'The Body label above the message field on Meta.' },
+    submit: { image: 'editor', region: [1680, 900, 185, 65], width: 300, alt: 'The Submit for Review button on Meta.' }
   };
   function defaults() {
-    return { schema: 5, step: 0, done: [], status: 'unknown', draft: { name: 'business_introduction', language: 'en_GB', category: 'marketing', business: '', message: data.sample, edited: false, businessLink: { start: data.sample.indexOf('[your business]'), text: '[your business]' }, businessNeedsReview: false } };
+    return { schema: 6, step: 0, stepId: 'login', done: [], status: 'unknown', draft: { name: 'business_introduction', language: 'en_GB', category: 'marketing', business: '', message: data.sample, edited: false, businessLink: { start: data.sample.indexOf('[your business]'), text: '[your business]' }, businessNeedsReview: false } };
   }
   function bounded(value, fallback, max) { return typeof value === 'string' ? value.slice(0, max) : fallback; }
   function validBusinessLink(link, message) {
@@ -81,368 +80,293 @@
     draft.businessLink = validBusinessLink(link, next);
     if (!draft.businessLink) draft.businessNeedsReview = true;
   }
-  function validSteps(value) { return Array.isArray(value) ? Array.from(new Set(value.filter(function (n) { return Number.isInteger(n) && n >= 0 && n < steps.length; }))) : []; }
   function load() {
     var fresh = defaults();
     try {
-      var raw = localStorage.getItem(key);
-      if (!raw) {
-        var previous = JSON.parse(localStorage.getItem('intech-whatsapp-guide-v4') || 'null');
-        if (previous && typeof previous === 'object') {
-          fresh.step = Number.isInteger(previous.i) && previous.i >= 0 && previous.i < steps.length ? previous.i : 0;
-          fresh.done = validSteps(previous.done);
-          // V4 used the last checkbox to mean approval; recheck the new status step explicitly.
-          fresh.done = fresh.done.filter(function (n) { return n !== 8; });
-        }
-        return fresh;
+      var saved = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!saved) {
+        var old = JSON.parse(localStorage.getItem('intech-whatsapp-guide-v4') || 'null');
+        if (old && typeof old === 'object') saved = { schema: 5, step: old.i, done: old.done };
       }
-      var saved = JSON.parse(raw);
-      if (!saved || typeof saved !== 'object' || saved.schema !== 5) return fresh;
-      fresh.step = Number.isInteger(saved.step) && saved.step >= 0 && saved.step < steps.length ? saved.step : 0;
-      fresh.done = validSteps(saved.done);
-      fresh.status = ['unknown', 'pending', 'approved', 'rejected'].includes(saved.status) ? saved.status : 'unknown';
+      if (!saved || typeof saved !== 'object' || ![5, 6].includes(saved.schema)) return fresh;
       var d = saved.draft && typeof saved.draft === 'object' ? saved.draft : {};
       fresh.draft.name = bounded(d.name, fresh.draft.name, 512);
       fresh.draft.language = ['en_GB', 'en_US', 'en'].includes(d.language) ? d.language : 'en_GB';
       fresh.draft.category = ['marketing', 'utility', 'authentication'].includes(d.category) ? d.category : 'marketing';
       fresh.draft.business = bounded(d.business, '', 120);
-      // Automatic name insertion can take a draft over Meta's limit. Preserve it so the learner can shorten it.
       fresh.draft.message = bounded(d.message, data.sample, 4096);
       fresh.draft.edited = d.edited === true;
       fresh.draft.businessLink = validBusinessLink(d.businessLink, fresh.draft.message) || inferBusinessLink(fresh.draft.message, fresh.draft.business);
       fresh.draft.businessNeedsReview = typeof d.businessNeedsReview === 'boolean' ? d.businessNeedsReview : !fresh.draft.businessLink;
       applyBusinessName(fresh.draft);
+      fresh.status = ['unknown', 'pending', 'approved', 'rejected'].includes(saved.status) ? saved.status : 'unknown';
+      if (saved.schema === 5) {
+        var map = [0, 1, 2, 3, 4, 5, 7, 10, 11];
+        fresh.step = Number.isInteger(saved.step) && saved.step >= 0 && saved.step < map.length ? map[saved.step] : 0;
+        if (saved.step === 6 && (fresh.draft.business.trim() || (fresh.draft.edited && !fresh.draft.message.includes('[your business]')))) fresh.step = 8;
+        var groups = [[0], [1], [2], [3], [4], [5, 6], [7, 8, 9], [10], [11]];
+        fresh.done = Array.isArray(saved.done) ? Array.from(new Set(saved.done.filter(function (n) { return Number.isInteger(n) && n >= 0 && n < 9; }).flatMap(function (n) { return groups[n]; }))) : [];
+      } else {
+        var index = steps.findIndex(function (s) { return s.id === saved.stepId; });
+        fresh.step = index >= 0 ? index : Number.isInteger(saved.step) && saved.step >= 0 && saved.step < steps.length ? saved.step : 0;
+        fresh.done = Array.isArray(saved.done) ? Array.from(new Set(saved.done.filter(function (n) { return Number.isInteger(n) && n >= 0 && n < steps.length; }))) : [];
+      }
+      fresh.stepId = steps[fresh.step].id;
       return fresh;
     } catch (error) { return fresh; }
   }
   var state = load();
   function save() {
+    state.stepId = steps[state.step].id;
     try {
       localStorage.setItem(key, JSON.stringify(state));
       storageWorking = true;
-      $('save-note').textContent = 'Progress saved on this device';
       $('storage-notice').hidden = true;
+      $('save-note').textContent = 'Your place and message draft are saved on this device.';
     } catch (error) {
       storageWorking = false;
-      $('save-note').textContent = 'Saved for this visit only';
-      $('storage-notice').textContent = 'This browser is not allowing saved progress. The guide still works. Keep this tab open to keep your place and practice draft.';
+      $('storage-notice').textContent = 'Your browser cannot save this visit. Keep this tab open to keep your place and draft.';
       $('storage-notice').hidden = false;
+      $('save-note').textContent = 'Your browser cannot save this visit. Keep this tab open to keep your place and draft.';
     }
   }
-  function external(url, text, secondary) {
-    return '<a class="button ' + (secondary ? 'quiet' : 'primary') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + ' <span class="icon-external" aria-hidden="true"></span></a>';
+  function link(url, text, className, id) {
+    return '<a' + (id ? ' id="' + id + '"' : '') + ' class="' + (className || '') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + ' <span class="icon-external" aria-hidden="true"></span></a>';
   }
-  function phase(i) { return i < 3 ? 'GET CONNECTED' : i < 7 ? 'BUILD YOUR TEMPLATE' : 'REVIEW & FINISH'; }
-  function updateProgress() {
-    $('journey-count').textContent = 'Step ' + (state.step + 1) + ' of ' + steps.length;
-    $('completed-count').textContent = state.done.length + ' of ' + steps.length + ' steps marked done';
-    $('progress').value = state.done.length;
-    $('steps-list').innerHTML = steps.map(function (s, i) {
-      return '<li><button class="step-link ' + (state.done.includes(i) ? 'done' : '') + '" type="button" data-step="' + i + '" ' + (i === state.step ? 'aria-current="step"' : '') + '><span class="step-number" aria-hidden="true">' + (state.done.includes(i) ? '✓' : i + 1) + '</span><span>' + esc(s.short) + '</span><span class="sr-only">' + (state.done.includes(i) ? ' (marked done)' : '') + '</span></button></li>';
-    }).join('');
-    $('step-picker').value = String(state.step);
-    $('complete-step').checked = state.done.includes(state.step);
-    updateNext();
-    updateEntry();
+  function emphasise(text) {
+    return esc(text).replace(/\b(Message templates|Manage templates|Create template|Template name|Copy message|Submit for review|Marketing|Custom|Default|Body|Next)\b/g, '<strong>$1</strong>');
   }
-  function updateEntry() {
-    var complete = state.done.length === steps.length;
-    var started = state.step > 0 || state.done.length > 0 || state.draft.edited || state.draft.business.trim() || state.draft.name !== 'business_introduction';
-    $('start-guide-label').textContent = complete ? 'Review your guide' : started ? 'Continue your guide' : 'Start the guide';
-    $('start-guide-context').textContent = (complete ? 'All 9 steps marked done · ' : '') + 'Step ' + (state.step + 1) + ' of ' + steps.length + ' · ' + steps[state.step].short;
-    $('start-guide').setAttribute('href', '#step-title');
+  function crop(view, id) {
+    var src = sources[view.image], r = view.region;
+    return '<div class="crop" style="aspect-ratio:' + r[2] + '/' + r[3] + '"><img' + (id ? ' id="' + id + '"' : '') + ' src="' + src.path + '" width="' + src.width + '" height="' + src.height + '" alt="' + esc(view.alt) + '" style="width:' + (src.width / r[2] * 100) + '%;left:' + (-r[0] / r[2] * 100) + '%;top:' + (-r[1] / r[3] * 100) + '%"></div>';
   }
-  function updateNext() {
-    var last = state.step === steps.length - 1;
-    $('back').disabled = state.step === 0;
-    $('next').disabled = last && state.done.length === steps.length;
-    $('next').textContent = last ? (state.done.length === steps.length ? 'Checklist complete ✓' : 'Review steps →') : 'Next step →';
-    $('navigation-note').textContent = last ? 'The status above is your own confirmation.' : 'Tick when done, or browse ahead.';
-  }
-  function shot(view) {
-    var src = sources[view.image];
-    var r = view.region;
-    var imgStyle = 'width:' + (src.width / r[2] * 100) + '%;left:' + (-r[0] / r[2] * 100) + '%;top:' + (-r[1] / r[3] * 100) + '%';
-    var hotspot = '';
-    if (view.target) {
-      var t = view.target;
-      hotspot = '<button type="button" id="screen-hotspot" class="hotspot" aria-label="Practise finding ' + esc(view.label) + ' in the reference screenshot" style="left:' + ((t[0] - r[0]) / r[2] * 100) + '%;top:' + ((t[1] - r[1]) / r[3] * 100) + '%;width:' + (t[2] / r[2] * 100) + '%;height:' + (t[3] / r[3] * 100) + '%"><span class="sr-only">Practice only: ' + esc(view.label) + '</span></button>';
-    }
-    return '<figure class="screenshot"><div class="shot-top"><strong>REAL WHATSAPP MANAGER SCREEN</strong><button type="button" class="button quiet" id="enlarge-image" aria-haspopup="dialog">Enlarge screenshot <span class="icon-external" aria-hidden="true"></span></button></div><div class="shot-window" style="aspect-ratio:' + r[2] + '/' + r[3] + '"><img id="reference-image" width="' + src.width + '" height="' + src.height + '" src="' + src.path + '" alt="' + esc(src.alt) + '" style="' + imgStyle + '">' + hotspot + '</div><div class="shot-fallback" hidden><p>This screenshot could not load. You can still follow the written steps.</p><button class="button quiet" type="button" id="retry-image">Retry image</button></div><figcaption class="shot-caption"><strong>' + esc(view.label) + '</strong>' + esc(view.caption) + '<div class="shot-feedback" id="shot-feedback" role="status">' + (view.target ? 'Optional: tap the green outline to practise. This does not change Meta.' : 'Reference image from a public test account.') + '</div></figcaption></figure>';
-  }
-  function bindShot(view) {
+  function showCue(view) {
+    $('visual').innerHTML = '<figure class="cue" style="--cue-width:' + view.width + 'px">' + crop(view, 'reference-image') + '<figcaption><span>Example screen</span><button class="text-button" id="enlarge-image" type="button" aria-haspopup="dialog">Enlarge</button></figcaption><p class="image-unavailable" id="image-unavailable" hidden>Picture unavailable. Follow the instruction above.</p></figure>';
     var img = $('reference-image');
-    var windowEl = img.closest('.shot-window');
-    var fallback = windowEl.nextElementSibling;
-    img.addEventListener('error', function () { windowEl.hidden = true; fallback.hidden = false; });
-    img.addEventListener('load', function () { windowEl.hidden = false; fallback.hidden = true; });
-    $('retry-image').onclick = function () { img.src = sources[view.image].path + '?retry=' + Date.now(); };
-    $('enlarge-image').onclick = function () { openImage(view); };
-    if ($('screen-hotspot')) $('screen-hotspot').onclick = function () {
-      this.classList.add('found');
-      $('shot-feedback').textContent = 'You found it. Now use the matching control on your Meta page.';
-      announce('Practice complete. Use the matching control on the real Meta page.');
+    function failed() { img.parentElement.hidden = true; $('image-unavailable').hidden = false; $('enlarge-image').hidden = true; }
+    img.addEventListener('error', failed);
+    if (img.complete && !img.naturalWidth) failed();
+    $('enlarge-image').onclick = function () {
+      activeImage = view; imageOpener = this;
+      $('image-detail').innerHTML = crop(view);
+      if (typeof $('image-dialog').showModal === 'function') $('image-dialog').showModal();
+      else window.open(sources[view.image].path, '_blank', 'noopener');
     };
   }
-  function categoryActivity() {
-    return '<section class="practice-box" aria-labelledby="category-heading"><p class="practice-badge">TRY IT HERE · PRACTICE ONLY</p><h3 id="category-heading">Which type of message are you making?</h3><p class="practice-intro">The starter message in this guide introduces your business. That is a Marketing example.</p><fieldset class="category-options"><legend class="sr-only">Practice template category</legend>' + [ ['marketing', 'Marketing', 'Introductions and promotions'], ['utility', 'Utility', 'Specific service updates'], ['authentication', 'Authentication', 'Verification codes'] ].map(function (x) {
-      return '<label class="category-option"><input type="radio" name="practice-category" value="' + x[0] + '" ' + (state.draft.category === x[0] ? 'checked' : '') + '><span>' + x[1] + '</span><small>' + x[2] + '</small></label>';
-    }).join('') + '</fieldset><p class="category-feedback" id="category-feedback" role="status"></p></section>';
-  }
-  function setCategoryFeedback() {
-    $('category-feedback').textContent = state.draft.category === 'marketing' ? 'Marketing fits our introduction example. Choose it on Meta only if it fits your own message.' : 'For ' + state.draft.category + ' templates, ask Intech to confirm compatibility first. The starter message later in this guide is still a Marketing example.';
+  function updateButtons() {
+    var id = steps[state.step].id;
+    var bodyPrimary = ['login', 'name'].includes(id) && !bodyActionComplete;
+    $('back').disabled = state.step === 0;
+    $('next').hidden = id === 'status' || (id === 'message' && !copyFallback);
+    $('copy-message').hidden = id !== 'message' || copyFallback;
+    $('copy-message').className = 'button primary';
+    $('next').className = 'button ' + (bodyPrimary ? 'quiet' : 'primary');
+    $('next').textContent = id === 'login' ? 'I am signed in →' : id === 'message' ? 'I have copied it →' : 'Next →';
+    $('finish-action').hidden = true;
+    var primary = $('main-action') || $('copy-name');
+    if (primary) primary.className = 'button ' + (bodyActionComplete ? 'quiet' : 'primary');
   }
   function nameActivity() {
-    return '<section class="practice-box" aria-labelledby="name-heading"><p class="practice-badge">TRY IT HERE · PRACTICE ONLY</p><h3 id="name-heading">Prepare your template details</h3><p class="practice-intro">These fields are saved here. Enter the same details on the Meta page.</p><div class="name-grid"><div class="field"><label for="template-name">Template name</label><input id="template-name" type="text" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="name-hint"><p class="field-hint" id="name-hint" role="status"></p></div><div class="field"><label for="template-language">Language</label><select id="template-language"><option value="en_GB">English (UK)</option><option value="en_US">English (US)</option><option value="en">English</option></select><p class="field-hint">Select the same language on Meta.</p></div></div><button type="button" class="button quiet" id="copy-name">Copy template name</button><p class="copy-message" id="copy-name-status" role="status"></p></section>';
+    return '<div class="field"><label for="template-name">Template name</label><input class="name-field" id="template-name" type="text" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="name-hint copy-name-status"><p class="field-error" id="name-hint" role="status"></p></div><div class="copy-row"><button class="button primary" id="copy-name" type="button">Copy name</button></div><p class="copy-message" id="copy-name-status" role="status"></p>';
   }
-  function validateName() {
-    var ok = /^[a-z0-9_]+$/.test(state.draft.name) && state.draft.name.length <= 512;
-    $('template-name').setAttribute('aria-invalid', String(!ok));
-    $('name-hint').textContent = ok ? 'Valid format. Meta will also check whether the name is available.' : 'Use lowercase letters, numbers and underscores. No spaces.';
-    $('name-hint').classList.toggle('invalid', !ok);
-    return ok;
+  function validateName(showError) {
+    var valid = /^[a-z0-9_]+$/.test(state.draft.name) && state.draft.name.length <= 512;
+    $('template-name').setAttribute('aria-invalid', String(showError && !valid));
+    $('name-hint').textContent = showError && !valid ? 'Use lowercase letters, numbers and underscores. No spaces.' : '';
+    return valid;
+  }
+  function businessActivity() {
+    return '<div class="field"><label for="business-name">Your business name</label><input id="business-name" type="text" maxlength="120" placeholder="Type your business name" autocomplete="organization" aria-describedby="business-error"><p class="field-error" id="business-error" role="status"></p></div>';
   }
   function messageActivity() {
-    return '<section class="practice-box" aria-labelledby="message-heading"><p class="practice-badge">WRITE IT HERE · COPY IT INTO META</p><h3 id="message-heading">Make the example your own</h3><p class="practice-intro">Marketing example. Add your business name and edit the message. Your draft stays in this browser. Use fictional details when practising.</p><div class="draft-grid"><div><div class="field"><label for="business-name">Your business name</label><input type="text" id="business-name" maxlength="120" placeholder="Enter your business name" autocomplete="organization"></div><div class="field"><label for="message-body">Message body</label><textarea id="message-body" rows="6" maxlength="1024" aria-describedby="body-count business-review-hint copy-status"></textarea><div class="draft-meta"><span>Text only · no variables needed</span><span id="body-count"></span></div><div class="tip" id="business-review" hidden><div><p id="business-review-hint"></p><label><input type="checkbox" id="confirm-business-name"> I have checked the business name in this message.</label></div></div><button class="button primary" id="copy-message" type="button">Copy message</button><p id="copy-status" class="copy-message" role="status"></p></div></div><div><div class="phone-preview"><div class="phone-header"><span class="phone-avatar" aria-hidden="true">B</span><span id="preview-business">Your business</span></div><div class="phone-body"><div class="preview-bubble"><span id="preview-message"></span><span class="preview-time">10:00 · Example preview</span></div></div></div><p class="preview-label">A preview of the wording, not a sent message.</p></div></div><details class="optional-help"><summary>Using this message with customers</summary><p>Send it only to people who have agreed to receive relevant marketing messages. Check any request to stop and remove that person from future marketing. This guide does not process STOP replies.</p><p>Intech can help with service messages and variables. Wildix advises that emojis sent to WhatsApp are not supported, so keep this first template to plain text.</p></details></section>';
+    return '<div class="field"><label for="message-body">Your message</label><textarea id="message-body" rows="5" maxlength="1024" aria-describedby="body-count business-review-hint copy-status"></textarea><p class="body-count" id="body-count" hidden></p></div><div class="review-note" id="business-review" hidden><p id="business-review-hint"></p><label><input type="checkbox" id="confirm-business-name">I have checked the business name.</label></div><p id="copy-status" class="copy-message" role="status"></p>';
   }
-  function clearMessageCopyFeedback() {
-    $('copy-status').textContent = '';
-    $('copy-status').classList.remove('error');
-  }
-  function syncMessagePreview() {
-    $('preview-message').textContent = state.draft.message;
-    $('preview-business').textContent = state.draft.business.trim() || 'Your business';
-    $('body-count').textContent = state.draft.message.length + ' / 1,024';
-    $('message-body').setAttribute('aria-invalid', 'false');
+  function syncMessage() {
     var linked = Boolean(validBusinessLink(state.draft.businessLink, state.draft.message));
+    $('body-count').textContent = state.draft.message.length + ' / 1,024 characters';
+    $('body-count').hidden = state.draft.message.length < 950;
+    $('message-body').setAttribute('aria-invalid', 'false');
     $('business-review').hidden = linked && !state.draft.businessNeedsReview;
     $('confirm-business-name').checked = !state.draft.businessNeedsReview;
-    $('business-review-hint').textContent = $('business-review').hidden ? '' : linked ? 'Your business name has changed. Check that any other business names in your edited message are also correct.' : 'Your own wording has been kept. Check the business name in your message' + (state.draft.business.trim() ? ' against “' + state.draft.business.trim() + '” above.' : ', and enter your business name above if needed.');
+    $('business-review-hint').textContent = linked ? 'Check that any other business names in your edited message are still correct.' : 'Your own wording has been kept. Check the business name' + (state.draft.business.trim() ? ' matches “' + state.draft.business.trim() + '”.' : ' before copying.');
   }
-  function statusActivity() {
-    var values = [
-      ['pending', 'In review / Pending', 'Meta is still checking it.'],
-      ['approved', 'Active / Approved', 'Includes “Active – Quality pending”.'],
-      ['rejected', 'Rejected / Paused / Disabled', 'Open the template to read the reason.'],
-      ['unknown', 'I have not submitted it yet', 'Return to the earlier steps when ready.']
-    ];
-    return '<section class="practice-box" aria-labelledby="status-heading"><p class="practice-badge">YOUR CONFIRMATION</p><h3 id="status-heading">What does Meta show?</h3><p class="practice-intro">Choose the status you can see on Meta. The guide cannot check your account for you.</p><div class="status-options">' + values.map(function (x) {
-      return '<button class="status-choice" type="button" data-status="' + x[0] + '" aria-pressed="' + (state.status === x[0] ? 'true' : 'false') + '"><span class="status-dot ' + x[0] + '" aria-hidden="true"></span><span><strong>' + x[1] + '</strong><small>' + x[2] + '</small></span><span class="selected-tick" aria-hidden="true">✓</span></button>';
-    }).join('') + '</div><div id="status-outcome" class="status-outcome" role="status"></div></section>';
+  function clearCopy(id) {
+    $(id).textContent = ''; $(id).classList.remove('error'); bodyActionComplete = false; copyFallback = false; updateButtons();
   }
-  function updateStatusOutcome() {
-    var text = {
-      pending: ['You can pause here.', 'You selected In review / Pending. Wait for Meta’s decision, then return to check the status. Your place is saved if this browser allows storage.'],
-      approved: ['Ready for your Wildix walkthrough.', 'You selected Active / Approved. Contact Intech to confirm the template is available in Wildix and arrange your sending walkthrough.'],
-      rejected: ['Read the reason on Meta.', 'You selected Rejected, Paused or Disabled. Open the template for details. Correct the issue or contact Intech before trying to use it.'],
-      unknown: ['Take it one step at a time.', 'You have not confirmed a submitted template. Complete the earlier steps on Meta when you are ready.']
-    }[state.status];
-    var remaining = steps.length - state.done.length;
-    var link = state.status === 'approved' ? external('mailto:support@intechgroup.co.uk?subject=WhatsApp%20template%20ready%20for%20Wildix', 'Email Intech') : state.status === 'unknown' ? '' : external(data.templatesUrl, 'Check on Meta', true);
-    $('status-outcome').innerHTML = '<h3>' + text[0] + '</h3><p>' + text[1] + '</p>' + link + '<p class="uncompleted">' + (remaining ? remaining + ' guide step' + (remaining === 1 ? ' has' : 's have') + ' not been marked done. Browsing ahead does not complete them.' : 'All 9 guide steps are marked done. This checklist is separate from Meta’s approval status.') + '</p>';
-    document.querySelectorAll('[data-status]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.status === state.status)); });
+  function validMessage(showError) {
+    var message = state.draft.message;
+    var error = !message.trim() ? 'Write a message first.' : message.includes('[your business]') ? 'Add your business name. Select Back to enter it.' : message.length > 1024 ? 'Shorten the message to 1,024 characters.' : state.draft.businessNeedsReview ? 'Check the business name and tick the box above.' : '';
+    if (showError && error) {
+      $('copy-status').textContent = error; $('copy-status').classList.add('error');
+      $('message-body').setAttribute('aria-invalid', 'true');
+      (state.draft.businessNeedsReview && !message.includes('[your business]') && message.trim() && message.length <= 1024 ? $('confirm-business-name') : $('message-body')).focus();
+    }
+    return !error;
   }
-  async function copyText(text, field, statusId) {
-    var output = $(statusId);
-    var messageSnapshot = statusId === 'copy-status' ? JSON.stringify([state.draft.business, state.draft.message, state.draft.businessNeedsReview]) : null;
-    function unchanged() { return messageSnapshot === null || messageSnapshot === JSON.stringify([state.draft.business, state.draft.message, state.draft.businessNeedsReview]); }
+  async function copyText(text, field, outputId) {
+    var output = $(outputId), screen = state.step;
+    var snapshot = JSON.stringify(state.draft);
+    function current() { return state.step === screen && field.isConnected && JSON.stringify(state.draft) === snapshot; }
     output.classList.remove('error');
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(text);
-      if (!unchanged()) return;
-      output.textContent = 'Copied. Paste it into the matching field on Meta.';
+      if (!current()) return;
+      if (outputId === 'copy-status') { go(state.step + 1); announce('Message copied. Paste it into Body on Meta.'); return; }
+      output.textContent = 'Copied. Paste it into Template name on Meta, then select Next.';
+      bodyActionComplete = true; updateButtons();
     } catch (error) {
-      if (!unchanged()) return;
-      field.focus();
-      field.select();
-      output.textContent = 'Text selected. Press Ctrl+C or Command+C, or touch and hold the selected text and choose Copy.';
+      if (!current()) return;
+      field.focus(); field.select();
+      output.textContent = 'Text selected. Press Ctrl+C or Cmd+C, or touch and hold and choose Copy. Then continue below.';
+      bodyActionComplete = true; copyFallback = outputId === 'copy-status'; updateButtons();
     }
   }
   function bindActivity(id) {
-    if (id === 'category') {
-      document.querySelectorAll('[name="practice-category"]').forEach(function (input) {
-        input.onchange = function () { state.draft.category = this.value; setCategoryFeedback(); save(); };
-      });
-      setCategoryFeedback();
-    }
     if (id === 'name') {
       $('template-name').value = state.draft.name;
-      $('template-language').value = state.draft.language;
-      $('template-name').oninput = function () { state.draft.name = this.value; validateName(); $('copy-name-status').textContent = ''; save(); };
-      $('template-language').onchange = function () { state.draft.language = this.value; save(); };
-      $('copy-name').onclick = function () { if (validateName()) copyText(state.draft.name, $('template-name'), 'copy-name-status'); else $('template-name').focus(); };
-      validateName();
+      $('template-name').oninput = function () { state.draft.name = this.value; validateName(false); clearCopy('copy-name-status'); save(); };
+      $('copy-name').onclick = function () { if (validateName(true)) copyText(state.draft.name, $('template-name'), 'copy-name-status'); else $('template-name').focus(); };
     }
-    if (id === 'message') {
+    if (id === 'business') {
       $('business-name').value = state.draft.business;
-      $('message-body').value = state.draft.message;
       var businessAtFocus = state.draft.business.trim();
       $('business-name').onfocus = function () { businessAtFocus = state.draft.business.trim(); };
       $('business-name').oninput = function () {
         state.draft.business = this.value;
         var linked = applyBusinessName(state.draft);
         if (!linked || (businessAtFocus !== state.draft.business.trim() && hasOtherBusinessMention(state.draft, businessAtFocus))) state.draft.businessNeedsReview = true;
-        $('message-body').value = state.draft.message;
-        clearMessageCopyFeedback();
-        syncMessagePreview(); save();
+        $('business-error').textContent = ''; this.setAttribute('aria-invalid', 'false'); save();
       };
+    }
+    if (id === 'message') {
+      $('message-body').value = state.draft.message;
       $('message-body').oninput = function () {
         trackBusinessNameEdit(state.draft, state.draft.message, this.value);
-        state.draft.message = this.value;
-        state.draft.edited = true;
+        state.draft.message = this.value; state.draft.edited = true;
         var marker = state.draft.message.indexOf('[your business]');
         if (marker !== -1) {
           var caret = this.selectionStart;
-          state.draft.businessLink = { start: marker, text: '[your business]' };
-          state.draft.businessNeedsReview = false;
-          applyBusinessName(state.draft);
-          this.value = state.draft.message;
+          state.draft.businessLink = { start: marker, text: '[your business]' }; state.draft.businessNeedsReview = false;
+          applyBusinessName(state.draft); this.value = state.draft.message;
           if (caret > marker) caret = caret >= marker + 15 ? caret + state.draft.businessLink.text.length - 15 : marker + state.draft.businessLink.text.length;
           this.setSelectionRange(caret, caret);
         }
-        clearMessageCopyFeedback();
-        syncMessagePreview(); save();
+        clearCopy('copy-status'); syncMessage(); save();
       };
       $('confirm-business-name').onchange = function () {
         state.draft.businessNeedsReview = !this.checked;
         if (this.checked && !state.draft.businessLink) state.draft.businessLink = inferBusinessLink(state.draft.message, state.draft.business);
-        clearMessageCopyFeedback(); syncMessagePreview(); save();
+        clearCopy('copy-status'); syncMessage(); save();
       };
-      $('copy-message').onclick = function () {
-        var message = state.draft.message.trim();
-        var tooLong = state.draft.message.length > 1024;
-        if (!message || tooLong || message.includes('[your business]') || state.draft.businessNeedsReview) {
-          $('copy-status').textContent = !message ? 'Write a message before copying.' : message.includes('[your business]') ? 'Enter your business name above, or replace [your business] in the message.' : tooLong ? 'Keep the message to 1,024 characters or fewer.' : 'Check the business name in your message, then tick the confirmation above before copying.';
-          $('copy-status').classList.add('error');
-          $('message-body').setAttribute('aria-invalid', 'true');
-          (message.includes('[your business]') ? $('business-name') : state.draft.businessNeedsReview && message && !tooLong ? $('confirm-business-name') : $('message-body')).focus();
-          return;
-        }
-        copyText(state.draft.message, $('message-body'), 'copy-status');
-      };
-      syncMessagePreview();
+      $('copy-message').onclick = function () { if (validMessage(true)) copyText(state.draft.message, $('message-body'), 'copy-status'); };
+      syncMessage();
     }
-    if (id === 'status') {
-      document.querySelectorAll('[data-status]').forEach(function (button) {
-        button.onclick = function () { state.status = this.dataset.status; updateStatusOutcome(); save(); };
-      });
-      updateStatusOutcome();
+    if (id === 'status') renderStatus();
+  }
+  function renderStatus() {
+    updateButtons();
+    var status = state.status;
+    if (status === 'unknown') {
+      $('activity').innerHTML = '<div class="status-options" aria-label="Choose the status you see on Meta">' + [
+        ['pending', 'In review / Pending', ''],
+        ['approved', 'Active / Approved', 'Includes Active – Quality pending'],
+        ['rejected', 'Rejected / Paused / Disabled', '']
+      ].map(function (s) { return '<button class="status-choice" type="button" data-status="' + s[0] + '"><span class="status-dot ' + s[0] + '" aria-hidden="true"></span><span>' + s[1] + (s[2] ? '<small>' + s[2] + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
+      document.querySelectorAll('[data-status]').forEach(function (b) { b.onclick = function () { state.status = this.dataset.status; save(); renderStatus(); $('outcome-title').focus({ preventScroll: true }); }; });
+      return;
     }
+    var outcomes = {
+      pending: { label: 'In review / Pending', title: 'Wait for Meta to review it.', text: 'Come back later and check your template again.', action: 'Check on Meta', href: data.templatesUrl },
+      approved: { label: 'Active / Approved', title: 'Next, contact Intech.', text: 'Intech can check your template in Wildix and show you how to send it.', action: 'Contact Intech', href: 'mailto:support@intechgroup.co.uk?subject=WhatsApp%20template%20ready' },
+      rejected: { label: 'Rejected / Paused / Disabled', title: 'Check the reason on Meta.', text: 'Open the template to read the reason. Ask Intech if you need help fixing it.', action: 'Get help from Intech', href: 'mailto:support@intechgroup.co.uk?subject=Help%20with%20WhatsApp%20template%20status' }
+    };
+    var result = outcomes[status];
+    $('activity').innerHTML = '<div class="status-outcome" role="status"><p class="selection">You selected: ' + result.label + '</p><h2 id="outcome-title" tabindex="-1">' + result.title + '</h2><p>' + result.text + '</p></div><p class="status-back"><button class="text-button" id="change-status" type="button">Choose a different status</button></p>' + (status === 'pending' && storageWorking ? '<p class="status-note">You can close this tab. Your place is saved.</p>' : '');
+    $('change-status').onclick = function () { state.status = 'unknown'; save(); renderStatus(); document.querySelector('[data-status]').focus(); };
+    $('finish-action').innerHTML = esc(result.action) + ' <span class="icon-external" aria-hidden="true"></span>';
+    $('finish-action').href = result.href;
+    $('finish-action').target = '_blank';
+    $('finish-action').rel = 'noopener noreferrer';
+    $('finish-action').hidden = false;
+  }
+  function updateHelp(s) {
+    $('help-step-title').textContent = s.title;
+    $('help-content').innerHTML = s.help.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    $('help-shortcuts').className = 'help-shortcuts';
+    $('help-shortcuts').innerHTML = link(data.managerUrl, 'Open WhatsApp Manager') + (['templates', 'status', 'submit'].includes(s.id) ? link(data.templatesUrl, 'Open templates directly') : '');
+    $('step-picker').value = String(state.step);
   }
   function render(focus) {
-    var s = steps[state.step];
-    $('step-tag').textContent = String(state.step + 1).padStart(2, '0') + ' / 09';
-    $('phase-tag').textContent = phase(state.step);
+    var s = steps[state.step]; bodyActionComplete = false; copyFallback = false;
+    $('journey-count').textContent = 'Step ' + (state.step + 1) + ' of ' + steps.length;
+    $('work-location').textContent = s.where === 'This guide' ? 'Do this here' : 'Do this on Meta';
+    $('progress').max = steps.length; $('progress').value = state.step + 1;
+    $('progress').setAttribute('aria-valuetext', 'Step ' + (state.step + 1) + ' of ' + steps.length);
     $('step-title').textContent = s.title;
-    $('step-lead').textContent = s.lead;
-    $('instructions').innerHTML = s.actions.map(function (action) { return '<li>' + esc(action) + '</li>'; }).join('');
-    $('instructions').hidden = !s.actions.length;
-    $('expected-result').textContent = s.expect;
-    $('completion-label').textContent = s.complete;
-    $('step-tip').textContent = s.tip || '';
-    $('step-tip').hidden = !s.tip;
-    $('step-action').innerHTML = s.id === 'login' ? external(data.managerUrl, 'Open WhatsApp Manager') : s.id === 'templates' || s.id === 'status' ? external(data.templatesUrl, s.id === 'status' ? 'Check my templates on Meta' : 'Open message templates') : '';
-    $('step-action').className = $('step-action').innerHTML ? 'step-action' : '';
-    $('help-content').innerHTML = s.help.map(function (help) { return '<p>' + esc(help) + '</p>'; }).join('');
-    $('step-help').open = false;
-    var view = views[s.id];
-    $('visual').innerHTML = view ? shot(view) : '';
-    if (view) bindShot(view);
-    $('activity').innerHTML = s.id === 'category' ? categoryActivity() : s.id === 'name' ? nameActivity() : s.id === 'message' ? messageActivity() : s.id === 'status' ? statusActivity() : '';
-    bindActivity(s.id);
-    updateProgress(); save();
+    $('step-lead').innerHTML = emphasise(s.lead);
+    $('step-action').innerHTML = '';
+    $('visual').innerHTML = '';
+    $('activity').innerHTML = '';
+    if (s.id === 'login') {
+      $('step-action').innerHTML = '<div class="action-block">' + link(data.managerUrl, 'Open WhatsApp Manager', 'button primary', 'main-action') + '<p class="action-hint">Keep this guide open. Come back here after signing in.</p></div>';
+      $('main-action').addEventListener('click', function () { bodyActionComplete = true; updateButtons(); });
+    }
+    if (views[s.id]) showCue(views[s.id]);
+    if (s.id === 'name') $('activity').innerHTML = nameActivity();
+    if (s.id === 'language') $('activity').innerHTML = '<div class="language-example">' + ({ en_GB: 'English (UK)', en_US: 'English (US)', en: 'English' }[state.draft.language]) + '</div>';
+    if (s.id === 'business') $('activity').innerHTML = businessActivity();
+    if (s.id === 'message') $('activity').innerHTML = messageActivity();
+    if (s.id === 'paste') $('activity').innerHTML = '<p class="paste-hint">On a computer: <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>Cmd</kbd> + <kbd>V</kbd> on a Mac).<br>On a phone: tap and hold in Body, then choose <strong>Paste</strong>.</p>';
+    if (s.id === 'status') $('step-lead').innerHTML = link(data.templatesUrl, 'Open your templates') + ', then choose the status you see on Meta.';
+    updateHelp(s); updateButtons(); bindActivity(s.id); save();
     if (focus) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
       $('step-title').focus({ preventScroll: true });
-      $('step-content').scrollIntoView({ block: 'start', behavior: 'auto' });
       announce('Step ' + (state.step + 1) + ' of ' + steps.length + '. ' + s.title);
     }
   }
   function go(n) {
     if (!Number.isInteger(n) || n < 0 || n >= steps.length) return;
+    document.dispatchEvent(new CustomEvent('intech:navigate'));
+    if ($('help-dialog').open) $('help-dialog').close();
     state.step = n; render(true);
   }
-  var imageState = { source: null, fit: 0, scale: 1, opener: null };
-  function applyZoom(scale, keepCentre) {
-    var viewport = $('image-viewport');
-    var source = imageState.source;
-    if (!source) return;
-    var previousWidth = parseFloat($('full-image').style.width) || viewport.clientWidth;
-    var cx = (viewport.scrollLeft + viewport.clientWidth / 2) / previousWidth;
-    var cy = (viewport.scrollTop + viewport.clientHeight / 2) / (previousWidth * source.height / source.width);
-    var maxScale = Math.max(4, source.width / imageState.fit);
-    imageState.scale = Math.max(1, Math.min(scale, maxScale));
-    var width = imageState.fit * imageState.scale;
-    $('full-image').style.width = width + 'px';
-    $('zoom-label').textContent = Math.round(width / source.width * 100) + '%';
-    $('zoom-out').disabled = imageState.scale <= 1;
-    $('zoom-in').disabled = imageState.scale >= maxScale;
-    if (keepCentre) {
-      viewport.scrollLeft = Math.max(0, cx * width - viewport.clientWidth / 2);
-      viewport.scrollTop = Math.max(0, cy * width * source.height / source.width - viewport.clientHeight / 2);
-    } else { viewport.scrollTop = 0; viewport.scrollLeft = 0; }
-  }
-  function openImage(view) {
-    var source = sources[view.image];
-    var dialog = $('image-dialog');
-    if (typeof dialog.showModal !== 'function') {
-      window.open(source.path, '_blank', 'noopener');
-      return;
-    }
-    imageState.source = source;
-    imageState.opener = document.activeElement;
-    $('image-dialog-title').textContent = view.label;
-    $('full-image').src = source.path;
-    $('full-image').alt = source.alt;
-    $('image-credit').innerHTML = 'Unchanged public example · ' + esc(source.source) + ' · <a href="' + esc(source.page) + '" target="_blank" rel="noopener noreferrer">Source page <span class="icon-external" aria-hidden="true"></span></a> · <a href="' + source.path + '" target="_blank" rel="noopener noreferrer">Open original image <span class="icon-external" aria-hidden="true"></span></a>';
-    dialog.showModal();
-    imageState.fit = Math.min(source.width, $('image-viewport').clientWidth);
-    applyZoom(1, false);
-    $('close-image').focus();
-  }
-  function closeImage() { $('image-dialog').close(); }
-  $('close-image').onclick = closeImage;
-  $('image-dialog').addEventListener('click', function (e) { if (e.target === this) closeImage(); });
-  $('image-dialog').addEventListener('close', function () { if (imageState.opener && imageState.opener.isConnected) imageState.opener.focus({ preventScroll: true }); });
-  $('zoom-in').onclick = function () { applyZoom(imageState.scale * 1.6, true); };
-  $('zoom-out').onclick = function () { applyZoom(imageState.scale / 1.6, true); };
-  $('zoom-fit').onclick = function () { applyZoom(1, false); };
-  $('zoom-actual').onclick = function () { applyZoom(imageState.source.width / imageState.fit, true); };
-  window.addEventListener('resize', function () {
-    if ($('image-dialog').open) { imageState.fit = Math.min(imageState.source.width, $('image-viewport').clientWidth); applyZoom(imageState.scale, true); }
-  });
-  $('steps-list').onclick = function (e) { var button = e.target.closest('[data-step]'); if (button) go(Number(button.dataset.step)); };
-  $('step-picker').onchange = function () { go(Number(this.value)); };
-  $('start-guide').onclick = function (event) { event.preventDefault(); go(state.step); };
-  $('back').onclick = function () { go(state.step - 1); };
   $('next').onclick = function () {
-    if (state.step < steps.length - 1) go(state.step + 1);
-    else { var n = steps.findIndex(function (_, i) { return !state.done.includes(i); }); if (n !== -1) go(n); }
+    var id = steps[state.step].id;
+    if (id === 'name' && !validateName(true)) { $('template-name').focus(); return; }
+    if (id === 'business' && !state.draft.business.trim()) { $('business-error').textContent = 'Enter your business name to continue.'; $('business-name').setAttribute('aria-invalid', 'true'); $('business-name').focus(); return; }
+    if (id === 'message' && !validMessage(true)) return;
+    go(state.step + 1);
   };
-  $('complete-step').onchange = function () {
-    state.done = state.done.filter(function (i) { return i !== state.step; });
-    if (this.checked) state.done.push(state.step);
-    updateProgress(); save();
-    if (state.step === 8) updateStatusOutcome();
-    announce(state.done.length + ' of ' + steps.length + ' guide steps marked done.');
+  $('back').onclick = function () { go(state.step - 1); };
+  $('open-help').onclick = function () {
+    if (typeof $('help-dialog').showModal === 'function') { $('help-dialog').showModal(); $('close-help').focus(); }
+    else window.location.href = 'mailto:support@intechgroup.co.uk?subject=Help%20with%20WhatsApp%20templates';
+  };
+  $('close-help').onclick = function () { $('help-dialog').close(); };
+  $('help-dialog').addEventListener('close', function () { $('open-help').focus({ preventScroll: true }); });
+  $('close-image').onclick = function () { $('image-dialog').close(); };
+  $('image-dialog').addEventListener('close', function () { $('image-detail').replaceChildren(); if (imageOpener && imageOpener.isConnected) imageOpener.focus({ preventScroll: true }); });
+  $('jump-step').onclick = function () { go(Number($('step-picker').value)); };
+  $('reset').onclick = function () {
+    $('help-dialog').close();
+    if (typeof $('reset-dialog').showModal === 'function') { $('reset-dialog').showModal(); $('cancel-reset').focus(); }
+    else if (window.confirm('Clear your saved place and draft on this device?')) reset();
   };
   function reset() {
     state = defaults();
-    try { ['intech-whatsapp-guide-v4', 'intech-whatsapp-v1', 'intech-guide-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* Current visit still resets. */ }
-    render(true);
+    try { ['intech-whatsapp-guide-v4', 'intech-whatsapp-v1', 'intech-guide-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (error) { /* This visit still resets. */ }
+    document.dispatchEvent(new CustomEvent('intech:navigate')); render(true);
   }
-  $('reset').onclick = function () {
-    if (typeof $('reset-dialog').showModal === 'function') { $('reset-dialog').showModal(); $('cancel-reset').focus(); }
-    else if (window.confirm('Clear your saved progress and practice draft? This does not change Meta.')) reset();
-  };
-  $('cancel-reset').onclick = function () { $('reset-dialog').close(); };
+  $('cancel-reset').onclick = function () { $('reset-dialog').close(); $('open-help').focus(); };
   $('confirm-reset').onclick = function () { $('reset-dialog').close(); reset(); };
   $('step-picker').innerHTML = steps.map(function (s, i) { return '<option value="' + i + '">' + (i + 1) + '. ' + esc(s.short) + '</option>'; }).join('');
-  $('source-list').innerHTML = data.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a></li>'; }).join('');
-  $('build-label').textContent = 'Guide ' + data.version;
+  $('source-list').innerHTML = data.sources.map(function (s) { return '<li>' + link(s.url, s.label) + '</li>'; }).join('');
+  $('build-label').textContent = 'Intech guide ' + data.version;
   render(false);
   $('application').hidden = false;
   $('fallback').hidden = true;
-  document.querySelector('.skip-link').setAttribute('href', '#step-title');
-  $('reset').hidden = false;
+  $('open-help').hidden = false;
+  document.querySelector('.skip-link').href = '#step-title';
 }());
