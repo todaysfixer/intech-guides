@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intech walkthrough production source</title>
+  <style>
+    @font-face{font-family:Montserrat;src:url('../assets/fonts/montserrat-latin.woff2') format('woff2');font-weight:100 900}
+    @font-face{font-family:'Open Sans';src:url('../assets/fonts/open-sans-latin.woff2') format('woff2');font-weight:300 800}
+    *{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden}
+    body{font-family:'Open Sans',sans-serif;background:#f2f6fb;color:#00205c}
+    #frame{position:relative;width:1280px;height:720px;background:radial-gradient(ellipse at 95% 10%,#e5f3ff,transparent 56%),#f2f6fb}
+    header{height:100px;background:white;border-bottom:1px solid #d9e4f2;display:flex;align-items:center;justify-content:space-between;padding:0 60px}
+    .logo{width:176px;height:auto;display:block}.series{font-family:Montserrat,sans-serif;font-size:19px;font-weight:700;letter-spacing:.12em;color:#47627e}
+    main{position:absolute;left:60px;top:132px;width:1160px}
+    .kicker{display:flex;gap:16px;align-items:center;font-family:Montserrat,sans-serif;font-size:19px;font-weight:800;letter-spacing:.06em;color:#116b9a;height:30px}
+    .step-badge{background:#2563eb;color:white;border-radius:999px;min-width:52px;text-align:center;padding:5px 12px;font-size:17px}
+    h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:54px;line-height:1.16;letter-spacing:-.03em;margin:20px 0 12px;white-space:nowrap}
+    .lead{font-size:29px;line-height:1.45;margin:0;color:#334760;max-width:1150px}
+    #visual{position:absolute;top:343px;left:60px;width:1160px;height:292px;display:flex;align-items:center;justify-content:center;gap:30px}
+    .reference{position:relative;background:white;border:1px solid #d2dff0;border-radius:20px;padding:18px;box-shadow:0 12px 28px #00205c0b;max-height:310px}
+    .crop{position:relative;overflow:hidden;background:#fff;border-radius:7px;flex:none}
+    .crop img{position:absolute;max-width:none}
+    .reference-label{font-family:Montserrat,sans-serif;font-size:16px;font-weight:700;color:#52708e;margin:0 0 11px;display:flex;align-items:center;gap:9px}
+    .reference-label:before{content:'';width:7px;height:7px;border-radius:50%;background:#009fe3;display:block}
+    .reference-note{font-size:19px;color:#52708e;line-height:1.4;margin:12px 0 0}
+    .annotation{border-left:5px solid #2563eb;padding:8px 0 8px 22px;font-size:30px;font-weight:600;line-height:1.4;max-width:360px}
+    .tab-card{width:558px;height:252px;background:#fff;border:1px solid #cbdcf0;border-radius:19px;overflow:hidden;box-shadow:0 14px 26px #00205c0a}
+    .tab-top{height:48px;border-bottom:1px solid #dce5f0;background:#eaf1fa;display:flex;align-items:center;padding:0 24px;gap:8px}
+    .tab-top span{width:9px;height:9px;border-radius:50%;background:#9cb2cc}
+    .tab-copy{padding:24px 27px}.tab-label{font-size:16px;font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.08em;color:#12689a;margin-bottom:12px}
+    .tab-copy strong{font-family:Montserrat,sans-serif;font-size:31px;display:block;font-weight:750;letter-spacing:-.025em}.tab-copy p{font-size:24px;line-height:1.4;margin:12px 0 0;color:#405674}
+    .tab-card.meta{border-color:#70a2f7}.meta .tab-top{background:#e4edff}.meta .tab-label{color:#215dc3}
+    .category-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:100%}.category-grid .reference{padding:22px 20px;height:258px}.category-grid .reference-label{font-size:17px}.category-grid .reference-note{font-size:22px}
+    .name-wrap{width:100%}.name-wrap .reference{padding:15px 22px;margin:0 auto;width:max-content}.example-values{display:grid;grid-template-columns:1.42fr 1fr;gap:22px;margin-top:18px}
+    .value-card{background:white;border:1px solid #cbdcf0;border-left:5px solid #2563eb;border-radius:13px;padding:20px 24px}.value-card span{display:block;color:#52708e;font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}.value-card strong{font-size:33px;line-height:1.3;font-family:Montserrat,sans-serif;font-weight:650;letter-spacing:-.025em}
+    .message-wrap{width:100%}.body-reference{display:flex;align-items:center;gap:18px;margin:0 0 15px}.body-reference .reference-label{margin:0;min-width:177px}.message-card{background:white;border:1px solid #cbdcf0;border-left:6px solid #2563eb;border-radius:16px;padding:22px 31px}.message-card .label{font-size:18px;font-weight:800;letter-spacing:.06em;color:#12689a}.message-card blockquote{font-family:Montserrat,sans-serif;font-size:43px;font-weight:650;letter-spacing:-.02em;line-height:1.25;margin:15px 0 12px}.message-card blockquote span{color:#2563eb}.message-card p{font-size:24px;margin:0;color:#405674}
+    .status-wrap{display:flex;gap:36px;align-items:center;justify-content:space-between;width:100%}.status-wrap .reference{padding:14px 18px}.status-key{display:grid;gap:13px;flex:1}.status-row{background:#fff;border:1px solid #d2dff0;border-radius:12px;display:grid;grid-template-columns:25px 170px 1fr;align-items:center;gap:14px;min-height:69px;padding:12px 20px;font-size:24px;line-height:1.3}.status-row b{font-family:Montserrat,sans-serif;font-size:23px}.status-row span:last-child{color:#405674}.status-dot{display:block;width:13px;height:13px;border-radius:50%;background:#b98000}.status-row.active .status-dot{background:#177349}.status-row.rejected .status-dot{background:#b43c38}.status-note{margin:0 0 0 3px;font-size:18px;color:#52708e}
+    .finish-card{width:100%;height:267px;background:#00205c;border-radius:20px;padding:32px 40px;color:white;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:35px}.finish-card .finish-title{font-family:Montserrat,sans-serif;font-size:37px;font-weight:750;line-height:1.3;letter-spacing:-.025em}.finish-card p{font-size:24px;line-height:1.5;margin:15px 0 0;color:#d3e4f8}.finish-actions{padding-left:32px;border-left:1px solid #ffffff40}.finish-actions .action{font-size:25px;line-height:1.5;margin:0 0 16px;color:#eff6ff}.finish-actions .action:last-child{margin-bottom:0}.finish-actions b{color:#7dd6ff}
+    footer{position:absolute;bottom:0;left:0;width:1280px;height:62px;background:#fff;border-top:1px solid #d9e4f2;padding:0 60px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+    .footer-note{font-size:17px;color:#52708e;white-space:nowrap}.segments{display:flex;gap:7px;align-items:center;width:360px}.segment{height:5px;flex:1;border-radius:10px;background:#e0e8f3;overflow:hidden}.segment span{display:block;height:100%;background:#2563eb;border-radius:10px;width:0}.time{font-variant-numeric:tabular-nums;font-size:17px;color:#52708e;white-space:nowrap}
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <header><img class="logo" src="../assets/brand/intech-logo-colour.webp" alt="Intech"><span class="series">WHATSAPP · QUICK START</span></header>
+    <main><div class="kicker"><span id="step" class="step-badge">01</span><span id="phase">OPEN AND SIGN IN</span></div><h1 id="heading"></h1><p id="lead" class="lead"></p></main>
+    <div id="visual"></div>
+    <footer><span class="footer-note">Follow along in your own WhatsApp Manager tab.</span><div class="segments" id="segments"></div><span class="time" id="time">0:00 / 1:21</span></footer>
+  </div>
+  <script>
+    'use strict';
+    const visuals = {
+      login: () => `<div class="tab-card"><div class="tab-top"><span></span><span></span><span></span></div><div class="tab-copy"><div class="tab-label">TAB 1 · YOUR INSTRUCTIONS</div><strong>Keep this guide open</strong><p>See what to do next.</p></div></div><div class="tab-card meta"><div class="tab-top"><span></span><span></span><span></span></div><div class="tab-copy"><div class="tab-label">TAB 2 · YOUR BUSINESS ACCOUNT</div><strong>WhatsApp Manager</strong><p>Sign in and make the changes here.</p></div></div>`,
+      account: () => reference('list',[2672,17,625,96],1.5,'Reference screen · example account','Choose your own business name.'),
+      templates: () => reference('list',[140,255,560,245],.9,'Reference screen') + `<div class="annotation">Look for these words in the menu.</div>`,
+      create: () => reference('list',[2950,217,320,104],1.8,'Reference screen') + `<div class="annotation">Look near the top right.</div>`,
+      category: () => `<div class="category-grid">${reference('category',[708,410,610,100],.82,'Reference screen · 1. Marketing','For this introduction example.')}${reference('category',[715,510,700,125],.71,'Reference screen · 2. Custom','Then select Next.')} </div>`,
+      next: () => reference('category',[3098,1535,165,105],2,'Reference screen') + `<div class="annotation">Select Next to continue.</div>`,
+      name: () => `<div class="name-wrap">${reference('name',[272,174,846,53],1,'Reference screen · look for this section')}<div class="example-values"><div class="value-card"><span>Example template name</span><strong>business_introduction</strong></div><div class="value-card"><span>Message language</span><strong>English (UK)</strong></div></div></div>`,
+      message: () => `<div class="message-wrap"><div class="body-reference"><div class="reference-label">Reference screen</div>${crop('editor',[400,350,1040,46],.9)}</div><div class="message-card"><div class="label">EXAMPLE OPENING</div><blockquote>Hello from <span>[your business]</span>.</blockquote><p>Adapt the full example in the guide.</p></div></div>`,
+      submit: () => reference('editor',[1684,900,180,70],2.65,'Reference screen') + `<div class="annotation">This requests approval.<br>It does not send a message.</div>`,
+      status: () => `<div class="status-wrap">${reference('list',[1768,420,260,110],1.2,'Reference screen','Look for this column.')}<div class="status-key"><div class="status-row"><span class="status-dot"></span><b>In review</b><span>Wait for Meta.</span></div><div class="status-row active"><span class="status-dot"></span><b>Active</b><span>Approved by Meta.</span></div><div class="status-row rejected"><span class="status-dot"></span><b>Rejected</b><span>Read the reason.</span></div><p class="status-note">Active includes “Quality pending”. Check your own template.</p></div></div>`,
+      handover: () => `<div class="finish-card"><div><div class="finish-title">Ready for the next step?</div><p>Intech can help check your template and show you how to send it.</p></div><div class="finish-actions"><div class="action"><b>1.</b> Finish the written guide.</div><div class="action"><b>2.</b> Check your status on Meta.</div><div class="action"><b>3.</b> Contact Intech once approved.</div></div></div>`
+    };
+    const phases=['OPEN AND SIGN IN','CHOOSE YOUR ACCOUNT','FIND YOUR TEMPLATES','CREATE A TEMPLATE','CHOOSE THE CATEGORY','NAME AND LANGUAGE','WRITE YOUR MESSAGE','SUBMIT FOR REVIEW','CHECK THE STATUS','YOUR NEXT STEP'];
+    let data, currentVisual='';
+    function crop(asset,region,scale){const a=data.assets[asset], [x,y,w,h]=region;return `<div class="crop" style="width:${w*scale}px;height:${h*scale}px"><img src="../${a.path}" alt="Public reference screen" style="width:${a.width*scale}px;height:${a.height*scale}px;left:${-x*scale}px;top:${-y*scale}px"></div>`;}
+    function reference(asset,region,scale,label,note=''){return `<div class="reference"><div class="reference-label">${label}</div>${crop(asset,region,scale)}${note?`<p class="reference-note">${note}</p>`:''}</div>`;}
+    window.renderAt = async function(seconds){
+      const t=Math.min(Math.max(seconds,0),data.durationSeconds-.001);
+      const index=data.scenes.findIndex(s=>t>=s.startSeconds&&t<s.endSeconds);
+      const scene=data.scenes[index], visual=scene.id==='category'&&t>=33?'next':scene.id;
+      document.getElementById('step').textContent=index<9?String(index+1).padStart(2,'0'):'✓';
+      document.getElementById('phase').textContent=phases[index];
+      document.getElementById('heading').textContent=visual==='next'?'Select Next':scene.heading;
+      document.getElementById('lead').textContent=visual==='next'?'Continue to your template name, language and message.':scene.caption;
+      if(visual!==currentVisual){document.getElementById('visual').innerHTML=visuals[visual]();currentVisual=visual;await Promise.all([...document.querySelectorAll('img')].map(img=>img.decode()));}
+      document.querySelectorAll('.segment span').forEach((bar,i)=>{const s=data.scenes[i];bar.style.width=(Math.max(0,Math.min(1,(t-s.startSeconds)/s.durationSeconds))*100)+'%';});
+      document.getElementById('time').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 1:21';
+      return {scene:scene.id,visual};
+    };
+    window.ready=(async()=>{data=await(await fetch('walkthrough.json')).json();document.getElementById('segments').innerHTML=data.scenes.map(()=>'<div class="segment"><span></span></div>').join('');await document.fonts.ready;await window.renderAt(0);})();
+  </script>
+</body>
+</html>

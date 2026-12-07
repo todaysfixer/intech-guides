@@ -1,0 +1,243 @@
+{
+  "title": "Create your first WhatsApp template with Intech",
+  "version": "7.0",
+  "createdOn": "2026-12-07",
+  "durationSeconds": 81,
+  "purpose": "An original, locally hosted Intech silent walkthrough with on-screen instructions to accompany the interactive guide.",
+  "format": "Instructional sequence using real public reference screenshots, not a live screen recording.",
+  "disclosureForPlayer": "An Intech walkthrough using real reference screenshots. Your Meta menus may look slightly different.",
+  "persistentScreenshotLabel": "Reference screen",
+  "productionNotes": [
+    "The transcript text is original instructional wording. It can be provided below the player or used as optional narration; the video should remain understandable without sound.",
+    "Hold each scene for its full duration. Use a short dissolve or cut, with no fast zooms or animated typing.",
+    "The image crop and optional outline may direct attention, but do not animate a successful login, click, submission or approval.",
+    "Keep the screenshot pixels unchanged. In particular, do not replace an example account name, template name or status with a fabricated customer result.",
+    "Place instruction captions outside the screenshot crop so they do not obscure the controls being explained.",
+    "Show no supplier sales message, signup invitation, competing product interface, YouTube branding or third-party video outro.",
+    "Retain the existing screenshot source credits in the guide's source information. These are provenance references, not promotional copy.",
+    "Do not use the Body or message-preview portions of whatsapp-editor.jpg: they contain another supplier name and sales copy. Only its isolated Submit for Review crop is approved for this video.",
+    "Keep the category shot strictly within [665, 235, 1810, 600]. Its right edge is x=2475, before the grocery promotion panel, which begins around x=2520. Do not zoom out to the full screenshot.",
+    "The short message is labelled Example opening. Replace the placeholder with the learner’s business name; the complete editable example remains in the guide.",
+    "The name/language scene shows only the genuine section-label strip, then separate original example-value cards. The example values are not pasted into a Meta screen.",
+    "The HTML production source defines the exact safe crops. The original pixels and example statuses remain unchanged.",
+    "Use the official Intech navy and blue palette with Montserrat headings and Open Sans body copy."
+  ],
+  "links": {
+    "manager": "https://business.facebook.com/wa/manage/home/",
+    "templates": "https://business.facebook.com/latest/whatsapp_manager/message_templates",
+    "support": "mailto:support@intechgroup.co.uk"
+  },
+  "assets": {
+    "list": {
+      "path": "assets/screenshots/whatsapp-templates.jpg",
+      "width": 3360,
+      "height": 1924,
+      "source": "https://www.serviceform.com/help/article/whatsapp-templates/"
+    },
+    "category": {
+      "path": "assets/screenshots/whatsapp-category.jpg",
+      "width": 3360,
+      "height": 1924,
+      "source": "https://www.serviceform.com/help/article/whatsapp-templates/"
+    },
+    "name": {
+      "path": "assets/screenshots/whatsapp-name-language.png",
+      "width": 1125,
+      "height": 641,
+      "source": "https://learn.doubletick.io/whatsapp-calls/incoming-whatsapp-calling-api-your-complete-guide/how-to-add-a-call-on-whatsapp-cta-button-in-your-message-templates"
+    },
+    "editor": {
+      "path": "assets/screenshots/whatsapp-editor.jpg",
+      "width": 1892,
+      "height": 992,
+      "source": "https://www.serviceform.com/help/article/whatsapp-templates/"
+    }
+  },
+  "scenes": [
+    {
+      "id": "login",
+      "number": 1,
+      "startSeconds": 0,
+      "endSeconds": 8,
+      "durationSeconds": 8,
+      "heading": "Open WhatsApp Manager",
+      "caption": "Sign in with your business account. Keep this guide open.",
+      "visual": "Intech instruction card with a simple two-tab illustration. Do not show a fabricated login form or credential entry.",
+      "sourceAsset": null,
+      "region": null,
+      "transcript": "Open WhatsApp Manager with the button in this guide. Sign in using your business Meta account, and keep both tabs open."
+    },
+    {
+      "id": "account",
+      "number": 2,
+      "startSeconds": 8,
+      "endSeconds": 15,
+      "durationSeconds": 7,
+      "heading": "Choose your business account",
+      "caption": "Choose the existing WhatsApp account for your business.",
+      "visual": "Show the account selector and outline it. Keep the public example name unchanged.",
+      "sourceAsset": "list",
+      "region": [
+        2672,
+        17,
+        625,
+        96
+      ],
+      "transcript": "Choose the existing WhatsApp account for your business. Use the account that Intech has already connected to Wildix."
+    },
+    {
+      "id": "templates",
+      "number": 3,
+      "startSeconds": 15,
+      "endSeconds": 22,
+      "durationSeconds": 7,
+      "heading": "Open Message templates",
+      "caption": "Then choose Manage templates, if shown.",
+      "visual": "Show the left-hand menu crop, with Manage templates outlined.",
+      "sourceAsset": "list",
+      "region": [
+        140,
+        255,
+        560,
+        245
+      ],
+      "transcript": "Open Message templates. If Meta shows Manage templates, choose that next."
+    },
+    {
+      "id": "create",
+      "number": 4,
+      "startSeconds": 22,
+      "endSeconds": 28,
+      "durationSeconds": 6,
+      "heading": "Select Create template",
+      "caption": "Choose a new or blank template.",
+      "visual": "Show the Create Template button above the list. Outline it without simulating a click.",
+      "sourceAsset": "list",
+      "region": [
+        2950,
+        217,
+        320,
+        104
+      ],
+      "transcript": "Select Create template. Choose a new or blank template if Meta asks."
+    },
+    {
+      "id": "category",
+      "number": 5,
+      "startSeconds": 28,
+      "endSeconds": 36,
+      "durationSeconds": 8,
+      "heading": "Choose Marketing",
+      "caption": "For this introduction, choose Marketing, then Custom or Default.",
+      "visual": "Safe cropped Marketing and Custom controls. At 33 seconds, show the isolated genuine Next button. No grocery promotion, photo or sales copy is visible.",
+      "sourceAsset": "category",
+      "region": [
+        708,
+        410,
+        610,
+        100
+      ],
+      "transcript": "Choose Marketing for this business introduction example. Choose Custom or Default if shown, then select Next.",
+      "secondaryRegion": [
+        715,
+        510,
+        700,
+        125
+      ],
+      "nextRegion": [
+        3098,
+        1535,
+        165,
+        105
+      ],
+      "nextStartsAtSeconds": 33
+    },
+    {
+      "id": "name",
+      "number": 6,
+      "startSeconds": 36,
+      "endSeconds": 44,
+      "durationSeconds": 8,
+      "heading": "Name your template",
+      "caption": "Choose a short name and your message’s language.",
+      "visual": "Genuine name/language section-label strip, followed by clearly separate original example-value cards. No altered Meta fields.",
+      "sourceAsset": "name",
+      "region": [
+        272,
+        174,
+        846,
+        53
+      ],
+      "transcript": "Enter business_introduction as the name. Choose English UK, or the language you are writing in."
+    },
+    {
+      "id": "message",
+      "number": 7,
+      "startSeconds": 44,
+      "endSeconds": 54,
+      "durationSeconds": 10,
+      "heading": "Write in Body",
+      "caption": "Replace [your business] with your business name.",
+      "visual": "Genuine Body-label strip, followed by an original Intech example card. The opening is not the complete template. No supplier text or promotional screenshots.",
+      "sourceAsset": "editor",
+      "region": [
+        400,
+        350,
+        1040,
+        46
+      ],
+      "transcript": "Write your message in Body using your own business name. The video shows only an example opening. Replace [your business] with your business name and adapt the full example in the editable guide below. Leave headers, footers, buttons and variables blank for this first template.",
+      "exampleLabel": "Example opening",
+      "exampleText": "Hello from [your business]."
+    },
+    {
+      "id": "submit",
+      "number": 8,
+      "startSeconds": 54,
+      "endSeconds": 63,
+      "durationSeconds": 9,
+      "heading": "Check, then submit",
+      "caption": "Check name, wording, language and category. Submit for review on Meta.",
+      "visual": "Show Submit for Review and outline the control. Do not animate a submission result.",
+      "sourceAsset": "editor",
+      "region": [
+        1684,
+        900,
+        180,
+        70
+      ],
+      "transcript": "Check your name, wording, language and category. Then select Submit for review on Meta. This does not send a customer message."
+    },
+    {
+      "id": "status",
+      "number": 9,
+      "startSeconds": 63,
+      "endSeconds": 73,
+      "durationSeconds": 10,
+      "heading": "Check status",
+      "caption": "Read the status beside your own template.",
+      "visual": "Show the real Status column heading, alongside original Intech explanations for In review, Active and Rejected. No source example status is presented as a learner result.",
+      "sourceAsset": "list",
+      "region": [
+        1768,
+        420,
+        260,
+        110
+      ],
+      "transcript": "Return to your templates. In review means wait. Active, including Quality pending, means approved. If rejected, read Meta's reason."
+    },
+    {
+      "id": "handover",
+      "number": 10,
+      "startSeconds": 73,
+      "endSeconds": 81,
+      "durationSeconds": 8,
+      "heading": "Once Meta approves",
+      "caption": "Contact Intech for help with the next step.",
+      "visual": "Original Intech next-step card, with no supplier logo or product promotion.",
+      "sourceAsset": null,
+      "region": null,
+      "transcript": "Once approved, contact Intech. We can help check the template in Wildix and arrange your sending walkthrough."
+    }
+  ]
+}

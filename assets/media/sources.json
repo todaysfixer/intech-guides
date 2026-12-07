@@ -1,0 +1,39 @@
+{
+  "created_on": "2026-12-07",
+  "title": "Intech WhatsApp template walkthrough",
+  "duration_seconds": 81,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "format": "Original silent instructional sequence using genuine public reference screenshots and separate example cards. Not a live screen recording.",
+  "audio_track": false,
+  "hosting": "All media is served from this GitHub Pages site. No third-party video player or advertising service.",
+  "production_source": "media-source/walkthrough.html",
+  "storyboard": "media-source/walkthrough.json",
+  "renderer": "media-source/render_video.py",
+  "screenshot_provenance": "assets/screenshots/sources.json",
+  "brand_provenance": "assets/brand/sources.json",
+  "review_notes": [
+    "Every reference crop was checked to exclude supplier names, sales examples and unrelated promotional previews.",
+    "Original screenshot pixels are not rewritten. The example account and status remain clearly labelled public references.",
+    "The Body card shows only an example opening. The editable guide supplies the full message."
+  ],
+  "files": [
+    {
+      "path": "assets/media/intech-whatsapp-poster.jpg",
+      "bytes": 117603,
+      "sha256": "a72c00225927eac20966881ad21b18cb3d61bd812f8470524a996951c6f9d2dd"
+    },
+    {
+      "path": "assets/media/intech-whatsapp-walkthrough.mp4",
+      "bytes": 2559934,
+      "sha256": "5c663697730b7fac0bf066054428aad59d2de5394eb2b6d7cc75117c9aa1c9d2"
+    },
+    {
+      "path": "assets/media/intech-whatsapp-walkthrough.vtt",
+      "bytes": 1109,
+      "sha256": "f82ab38574dac0436bead7725a2b6529ba72e0323f7dc6073764955e464b7ec5"
+    }
+  ]
+}
