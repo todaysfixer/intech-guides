@@ -18,10 +18,11 @@
     editor: { path: 'assets/screenshots/whatsapp-editor.jpg', width: 1892, height: 992 }
   };
   var views = {
+    login: { image: 'list', region: [110, 0, 1025, 520], width: 520, caption: 'After sign-in · Example', alt: 'Example of WhatsApp Manager after signing in, showing the Message templates page and its menu.' },
     account: { image: 'list', region: [2680, 20, 615, 96], width: 520, alt: 'Example WhatsApp Manager account menu. Select your own business account.' },
-    templates: { image: 'list', region: [160, 286, 505, 163], width: 390, alt: 'Message templates menu with Manage templates selected.' },
-    create: { image: 'list', region: [2948, 218, 322, 100], width: 350, alt: 'The Create Template button on Meta.' },
-    category: { image: 'category', region: [708, 410, 600, 100], width: 450, alt: 'The Marketing category on Meta.' },
+    templates: { image: 'list', region: [112, 122, 610, 390], width: 400, alt: 'WhatsApp Manager sidebar, showing Message templates and the selected Manage templates menu.' },
+    create: { image: 'list', region: [2738, 105, 547, 240], width: 500, alt: 'Top-right toolbar in WhatsApp Manager, with an arrow pointing to Create Template.' },
+    category: { image: 'category', region: [700, 410, 1020, 225], width: 560, alt: 'WhatsApp Manager category choices, with Marketing and Custom selected.' },
     paste: { image: 'editor', region: [400, 350, 260, 46], width: 320, alt: 'The Body label above the message field on Meta.' },
     submit: { image: 'editor', region: [1680, 900, 185, 65], width: 300, alt: 'The Submit for Review button on Meta.' }
   };
@@ -141,13 +142,14 @@
     return '<div class="crop" style="aspect-ratio:' + r[2] + '/' + r[3] + '"><img' + (id ? ' id="' + id + '"' : '') + ' src="' + src.path + '" width="' + src.width + '" height="' + src.height + '" alt="' + esc(view.alt) + '" style="width:' + (src.width / r[2] * 100) + '%;left:' + (-r[0] / r[2] * 100) + '%;top:' + (-r[1] / r[3] * 100) + '%"></div>';
   }
   function showCue(view) {
-    $('visual').innerHTML = '<figure class="cue" style="--cue-width:' + view.width + 'px">' + crop(view, 'reference-image') + '<figcaption><span>Example screen</span><button class="text-button" id="enlarge-image" type="button" aria-haspopup="dialog">Enlarge</button></figcaption><p class="image-unavailable" id="image-unavailable" hidden>Picture unavailable. Follow the instruction above.</p></figure>';
+    $('visual').innerHTML = '<figure class="cue" style="--cue-width:' + view.width + 'px">' + crop(view, 'reference-image') + '<figcaption><span>' + esc(view.caption || 'WhatsApp Manager · Example') + '</span><button class="text-button" id="enlarge-image" type="button" aria-haspopup="dialog">Enlarge</button></figcaption><p class="image-unavailable" id="image-unavailable" hidden>Picture unavailable. Follow the instruction above.</p></figure>';
     var img = $('reference-image');
     function failed() { img.parentElement.hidden = true; $('image-unavailable').hidden = false; $('enlarge-image').hidden = true; }
     img.addEventListener('error', failed);
     if (img.complete && !img.naturalWidth) failed();
     $('enlarge-image').onclick = function () {
       activeImage = view; imageOpener = this;
+      $('image-dialog-title').textContent = 'WhatsApp Manager · Example';
       $('image-detail').innerHTML = crop(view);
       if (typeof $('image-dialog').showModal === 'function') $('image-dialog').showModal();
       else window.open(sources[view.image].path, '_blank', 'noopener');
@@ -299,6 +301,7 @@
   }
   function render(focus) {
     var s = steps[state.step]; bodyActionComplete = false; copyFallback = false;
+    $('step-content').dataset.step = s.id;
     $('journey-count').textContent = 'Step ' + (state.step + 1) + ' of ' + steps.length;
     $('work-location').textContent = s.where === 'This guide' ? 'Do this here' : 'Do this on Meta';
     $('progress').max = steps.length; $('progress').value = state.step + 1;
@@ -309,7 +312,7 @@
     $('visual').innerHTML = '';
     $('activity').innerHTML = '';
     if (s.id === 'login') {
-      $('step-action').innerHTML = '<div class="action-block">' + link(data.managerUrl, 'Open WhatsApp Manager', 'button primary', 'main-action') + '<p class="action-hint">Keep this guide open. Come back here after signing in.</p></div>';
+      $('step-action').innerHTML = '<div class="action-block">' + link(data.managerUrl, 'Open WhatsApp Manager', 'button primary', 'main-action') + '<p class="action-hint">Sign in, then come back here.</p></div>';
       $('main-action').addEventListener('click', function () { bodyActionComplete = true; updateButtons(); });
     }
     if (views[s.id]) showCue(views[s.id]);

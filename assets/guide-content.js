@@ -1,6 +1,6 @@
 /* Content checked against the linked Meta and Wildix documentation. */
 window.INTECH_GUIDE_DATA = Object.freeze({
-  version: '8.0',
+  version: '8.1',
   reviewed: '7th December 2026',
   managerUrl: 'https://business.facebook.com/wa/manage/home/',
   templatesUrl: 'https://business.facebook.com/latest/whatsapp_manager/message_templates',
@@ -40,7 +40,7 @@ window.INTECH_GUIDE_DATA = Object.freeze({
       "id": "login",
       "short": "Sign in",
       "title": "Sign in to WhatsApp Manager",
-      "lead": "Open WhatsApp Manager and sign in with the account you use to manage your business.",
+      "lead": "Sign in with the account you use to manage your business.",
       "where": "Meta",
       "help": [
         "Already signed in? Continue when you can see WhatsApp Manager or a choice of business accounts.",

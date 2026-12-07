@@ -2,7 +2,9 @@
 
 **Live:** https://todaysfixer.github.io/intech-guides/
 
-## Version 8.0
+## Version 8.1
+
+Version 8.1 adds the original green WhatsApp glyph as a separate product cue in the Intech header, a recognisable WhatsApp Manager example on the sign-in step, and wider screenshot crops for the template menu, Create Template and Marketing/Custom. Each picture is labelled as an example and can be enlarged. The editable business/message and status screens stay clear. The original screenshot bytes are unchanged. Logo provenance is in `assets/brand/sources.json`.
 
 A simple guide for a business introduction template, using an existing WhatsApp account that Intech has connected to Wildix. The page opens directly on the current task. Twelve short screens separate signing in, choosing the account, creating the template, preparing the message and checking the result.
 
@@ -17,7 +19,7 @@ The Help button opens contextual instructions, direct Meta shortcuts, contact de
 - `assets/guide-content.js`: twelve short instructions, optional help and authoritative source links.
 - `assets/guide.js`: navigation, saved-state migration, useful copy tools, business-name tracking, image enlargement and status outcomes.
 - `assets/video.js`, `assets/video.css`: optional native video within Help, with explicit Play-only loading, local captions, transcript and fallback.
-- `assets/brand/`, `assets/fonts/`: original Intech logos and local fonts with provenance and font licence.
+- `assets/brand/`, `assets/fonts/`: original Intech logos, official WhatsApp glyph and local fonts with provenance and font licence.
 - `assets/screenshots/`: genuine unchanged public reference images and their provenance.
 - `assets/media/`: the original 81-second Intech MP4, poster, optional English captions and provenance.
 - `media-source/`: original video storyboard, HTML scene design and reproducible Python/FFmpeg renderer.
@@ -51,7 +53,7 @@ The guide never signs in, submits a template, checks a Meta account or sends a c
 
 ## Pictures and help
 
-Small static crops show the genuine account menu, template menu, Create Template, Marketing, Body label and Submit for Review controls. There are no clickable imitation controls. The supplier's example message and promotional preview are excluded from the normal route. Name/language and status screenshots are replaced by readable fields or choices.
+The sign-in step shows a recognisable WhatsApp Manager example, labelled as the screen after sign-in. Static crops show the genuine account menu, template menu, Create Template, Marketing with Custom, Body label and Submit for Review controls. Wider menu and creation views provide context while preserving a compact task. There are no clickable imitation controls. The supplier's example message and promotional preview are excluded from the normal route. Name/language and status screenshots are replaced by readable fields or choices.
 
 The crop boxes must not have a layout border or padding: percentage offsets rely on their content aspect ratio. Use an outline for framing. Enlarging opens the same relevant crop; full unchanged originals and source credits remain under About in Help. If a picture fails, the written instruction remains usable.
 

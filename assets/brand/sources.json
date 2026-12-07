@@ -64,6 +64,24 @@
       "bytes": 4956,
       "sha256": "1038a9691019ca4c22fb79b6501d88ab150bca2b9a79d6a273742e5df5d4da4c",
       "licence": "SIL Open Font License 1.1; see assets/fonts/OFL.txt"
+    },
+    {
+      "path": "assets/brand/whatsapp-glyph-green.svg",
+      "source_url": "https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/",
+      "source_pack_url": "https://scontent-msp1-1.xx.fbcdn.net/v/t39.8562-6/746629803_1051972883983037_89334403037226259_n.zip/WhatsApp-Brand-Resource-Center.zip?sdl=1&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fcf380&_nc_ohc=W8deE8Qrd-UQ7kNvwF9D17Y&_nc_oc=AdoOp-VTMg8Rf46Hq3yIQHeXbXakP3Jyz7bSQx9J5MaIH6cIOL9bF6U6jAnuh136TAk&_nc_zt=14&_nc_ht=scontent-msp1-1.xx&_nc_gid=yFHndW8-Vmo7o0J4vnAadQ&_nc_ss=7f30f&oh=00_AQXpJ2vnrsJW3Ir8lVO8e8Jt70WFmKtPMacVoBoGYnU8dA&oe=6B1D12F5",
+      "pack_entry": "Brand Resource Center Page Downloads/01_Glyph/01_Digital RGB/03_SVG/Digital_Glyph_Green_RGB_2026.svg",
+      "publisher": "Meta / WhatsApp",
+      "reviewed_on": "2026-12-07",
+      "original_unchanged": true,
+      "bytes": 1181,
+      "sha256": "f7b1311db718533e671645f57cd94b92f0e006e61d7e6581a80675fc5a478fc4",
+      "usage_notes": [
+        "Use original SVG artwork without recolouring or redrawing.",
+        "Retain Intech as page owner and primary brand.",
+        "Use the logo as a separate product identifier, not a combined Intech/WhatsApp mark.",
+        "Keep normal WhatsApp text as text; do not substitute the logo into a sentence.",
+        "Do not imply WhatsApp endorses the guide."
+      ]
     }
   ]
 }
