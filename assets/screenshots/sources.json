@@ -1,0 +1,62 @@
+{
+  "checked_on": "2026-12-07",
+  "screenshots": [
+    {
+      "id": "serviceform-list",
+      "suggested_filename": "whatsapp-templates.jpg",
+      "source_page": "https://www.serviceform.com/help/article/whatsapp-templates/",
+      "source_asset": "https://www.serviceform.com/images/help/whatsapp-templates/677661c136027808589165d4_677660c80f648dba0789839e_tempaltes-20dashbaoard-20crate-20template.jpeg",
+      "publisher": "Serviceform Help Centre",
+      "width": 3360,
+      "height": 1924,
+      "bytes": 282619,
+      "sha256": "0f48b885eb86eb452184080a75572830ea739468cc6ff2c6fabac436869b6d1a",
+      "review_notes": "Account selector, Manage templates, Create Template and Status column. Public test account, hello_world sample. Source contains red arrows at Manage templates and Create Template. No customer data. Large lower whitespace: use responsive viewport zoom, not image distortion.",
+      "manipulation": "Original downloaded bytes, unchanged",
+      "reference_only": true
+    },
+    {
+      "id": "serviceform-marketing",
+      "suggested_filename": "whatsapp-category.jpg",
+      "source_page": "https://www.serviceform.com/help/article/whatsapp-templates/",
+      "source_asset": "https://www.serviceform.com/images/help/whatsapp-templates/677668891e8f17c179875350_6776659a52d744216a36de30_create-20marketing-20template.jpeg",
+      "publisher": "Serviceform Help Centre",
+      "width": 3360,
+      "height": 1924,
+      "bytes": 475454,
+      "sha256": "6967f731e5de957fe7a496fad8bdc5c130e79f4592c3e32625ac3f3756cc08ac",
+      "review_notes": "Marketing + Custom + Next selected/highlighted. Matches promotional walkthrough. Food picture and text are Meta example preview. Header/sidebar consistent with list. Do not copy example discount into own message.",
+      "manipulation": "Original downloaded bytes, unchanged",
+      "reference_only": true
+    },
+    {
+      "id": "name",
+      "suggested_filename": "whatsapp-name-language.png",
+      "source_page": "https://learn.doubletick.io/whatsapp-calls/incoming-whatsapp-calling-api-your-complete-guide/how-to-add-a-call-on-whatsapp-cta-button-in-your-message-templates",
+      "source_asset": "https://2303112206-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F53n17VnOICC1LtDqlENV%2Fuploads%2F8rSgbZV7eS7dllYGpP36%2Fimage.png?alt=media&token=e69c935b-aa8c-44a4-950a-c92d3e982a78",
+      "publisher": "DoubleTick",
+      "width": 1125,
+      "height": 641,
+      "bytes": 200671,
+      "sha256": "b293d697add36933540bdb736ffcf3600c42b4428cead9064ad547007fea3b78",
+      "review_notes": "Template name and language highlighted in a public marketing example (book_a_slot / English). Optional media sample is None. Newer layout labels Marketing / Default; explains Custom or Default variations. Use own name/language.",
+      "manipulation": "Original downloaded bytes, unchanged",
+      "reference_only": true
+    },
+    {
+      "id": "serviceform-submit",
+      "suggested_filename": "whatsapp-editor.jpg",
+      "source_page": "https://www.serviceform.com/help/article/whatsapp-templates/",
+      "source_asset": "https://www.serviceform.com/images/help/whatsapp-templates/679c66d77b261bac1119c6f1_679c66c6934bba3b7004dd96_v3.jpeg",
+      "publisher": "Serviceform Help Centre",
+      "width": 1892,
+      "height": 992,
+      "bytes": 178972,
+      "sha256": "d5c145afac4ae7484007f7ffb4238c4b1537395a4483cd9132ac85335b8d93c9",
+      "review_notes": "Valid body with a sample variable filled as John Doe, header/footer/button and Submit for Review highlighted. No personal data. Can illustrate body and submission, but beginners should not copy optional components or add variables merely because they appear in screenshot.",
+      "manipulation": "Original downloaded bytes, unchanged",
+      "reference_only": true
+    }
+  ],
+  "notes": "Serviceform public article updated July 1, 2025. Assets are actual historical Meta desktop interface screenshots, not proof of the current signed-in screen. Caption as public examples; menus can vary."
+}
