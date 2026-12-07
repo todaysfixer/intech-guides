@@ -4,14 +4,16 @@ An interactive, beginner-friendly guide for an existing WhatsApp Business accoun
 
 **Live website:** https://todaysfixer.github.io/intech-guides/
 
-## Version 5.0
+## Version 6.0
 
-Published from the root of the `main` branch on GitHub Pages. There is no build step and no third-party runtime dependency.
+Published from the root of the `main` branch on GitHub Pages. There is no build step. The guide, original brand assets, fonts and screenshots are served locally. The optional video loads from YouTube only after an explicit click.
 
 - `index.html`: accessible page structure and no-JavaScript instructions.
 - `assets/guide-content.js`: the nine steps, help text and documentation links.
 - `assets/guide.js`: navigation, saved drafts, practice activities, copying and image viewer.
 - `assets/guide.css`: desktop, tablet, phone and print layouts.
+- `assets/brand.css`, `assets/brand/`, `assets/fonts/`: original Intech logos, local Montserrat/Open Sans fonts, font licence and matching website styles.
+- `assets/video.js`, `assets/video.css`: optional click-to-load video with a permanent external fallback.
 - `assets/screenshots/`: four unchanged reference screenshots, served by this website.
 - `assets/screenshots/sources.json`: screenshot provenance, dimensions and SHA-256 values.
 
@@ -19,7 +21,7 @@ Published from the root of the `main` branch on GitHub Pages. There is no build 
 
 Use local, reviewed images. Do not replace them with signed image-proxy URLs or other remote image dependencies. If an image changes, check its crop coordinates in `assets/guide.js`, its alt text and the instruction it illustrates. The image viewer must retain the full original.
 
-The screenshots show public example accounts. The guide does not sign in to Meta, submit templates, verify account approval or send messages. Progress is a user-controlled checklist, separate from the status selected at the end. Practice drafts and progress stay in local browser storage; Start again clears them. There is no analytics service.
+The screenshots show public example accounts. The guide does not sign in to Meta, submit templates, verify account approval or send messages. Progress is a user-controlled checklist, separate from the status selected at the end. Practice drafts and progress stay in local browser storage; Start again clears them. The guide has no analytics service. Opening the optional YouTube player connects to YouTube, as explained next to the video control.
 
 Before publishing changes, check every step at 320, 390, 768 and 1365 pixels; confirm all images decode; test draft persistence, copying, screenshot zoom, keyboard navigation, reset and each approval outcome. Check the static fallback with JavaScript disabled. After publishing, verify the live page and all local assets.
 
@@ -35,3 +37,15 @@ Guidance reviewed on 7 December 2026 against Meta and Wildix documentation. Sour
 - [DoubleTick screenshot source](https://learn.doubletick.io/whatsapp-calls/incoming-whatsapp-calling-api-your-complete-guide/how-to-add-a-call-on-whatsapp-cta-button-in-your-message-templates)
 
 Screenshot credits belong to the respective publishers. Meta may change its layout or wording, so the guide includes contextual help and uses button names as well as pictures.
+
+## Optional video
+
+“How to create WhatsApp templates” by YakChat (YouTube ID `18Q8xpVPP-I`, published 6 October 2025, full length 93 seconds) shows the actual Meta workflow. The embedded excerpt ends at 76 seconds, before the YakChat-specific ending. The publisher is credited, and the fallback is explicitly labelled as the full original. The guide retains its own Wildix instructions.
+
+The privacy-enhanced YouTube iframe is created only after the learner selects Open video player. Playback does not start automatically. English captions are requested; an English caption track was advertised by the public player when reviewed. Closing the player, collapsing the video section or returning to the steps removes the iframe and stops playback. No video is downloaded or rehosted.
+
+For changes, also test closed/open/player states, no third-party requests before opt-in, keyboard focus, a blocked player with a usable direct link, the 200-pixel minimum player height on phones, and the 76-second endpoint in the live browser.
+
+- [Video publisher source](https://support.yakchat.com/portal/en/kb/articles/how-to-create-a-whatsapp-template-message)
+- [Full original video](https://www.youtube.com/watch?v=18Q8xpVPP-I)
+- [Intech brand source](https://www.intechgroup.co.uk/)

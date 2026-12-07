@@ -1,0 +1,69 @@
+{
+  "source_page": "https://www.intechgroup.co.uk/",
+  "source_stylesheet": "https://www.intechgroup.co.uk/_astro/SiteBase.EXcHZVXz.css",
+  "reviewed_on": "2026-12-07",
+  "notes": "Original logos, favicon and fonts copied unchanged from the official Intech website. The companion brand.css adapts the published palette, fonts and visual treatment for the learning guide.",
+  "assets": [
+    {
+      "path": "assets/brand/intech-logo-colour.webp",
+      "source_url": "https://www.intechgroup.co.uk/intech-logo-colour.webp",
+      "publisher": "Intech Group",
+      "reviewed_on": "2026-12-07",
+      "original_unchanged": true,
+      "bytes": 31430,
+      "sha256": "48af155caecea9b6daf77721218200d57e32216506c04bce078e97a96e81c8ad",
+      "width": 600,
+      "height": 224
+    },
+    {
+      "path": "assets/brand/intech-logo-white.png",
+      "source_url": "https://www.intechgroup.co.uk/intech-logo-white.png",
+      "publisher": "Intech Group",
+      "reviewed_on": "2026-12-07",
+      "original_unchanged": true,
+      "bytes": 3012,
+      "sha256": "335925ff45da5d6839f847d642051dbc7bc67bc2eada4e1da8644ac13065b8e4",
+      "width": 500,
+      "height": 186
+    },
+    {
+      "path": "assets/favicon.svg",
+      "source_url": "https://www.intechgroup.co.uk/favicon.svg",
+      "publisher": "Intech Group",
+      "reviewed_on": "2026-12-07",
+      "original_unchanged": true,
+      "bytes": 424,
+      "sha256": "cdf2d012f69afbaf39c7aceac2d456911213a3a3c1ec5a66aeb6f8cfb26683f4"
+    },
+    {
+      "path": "assets/fonts/montserrat-latin.woff2",
+      "source_url": "https://www.intechgroup.co.uk/fonts/montserrat-latin.woff2",
+      "publisher": "Intech Group",
+      "reviewed_on": "2026-12-07",
+      "original_unchanged": true,
+      "bytes": 37956,
+      "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879",
+      "licence": "SIL Open Font License 1.1; see assets/fonts/OFL.txt"
+    },
+    {
+      "path": "assets/fonts/open-sans-latin.woff2",
+      "source_url": "https://www.intechgroup.co.uk/fonts/open-sans-latin.woff2",
+      "publisher": "Intech Group",
+      "reviewed_on": "2026-12-07",
+      "original_unchanged": true,
+      "bytes": 48320,
+      "sha256": "d8e4fe0452aa2076429a9bb5d8757d00a994dd95986cf950e9a1a371b9a072a0",
+      "licence": "SIL Open Font License 1.1; see assets/fonts/OFL.txt"
+    },
+    {
+      "path": "assets/fonts/OFL.txt",
+      "source_url": "https://www.intechgroup.co.uk/fonts/OFL.txt",
+      "publisher": "Intech Group",
+      "reviewed_on": "2026-12-07",
+      "original_unchanged": true,
+      "bytes": 4956,
+      "sha256": "1038a9691019ca4c22fb79b6501d88ab150bca2b9a79d6a273742e5df5d4da4c",
+      "licence": "SIL Open Font License 1.1; see assets/fonts/OFL.txt"
+    }
+  ]
+}

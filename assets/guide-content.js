@@ -1,11 +1,15 @@
 /* Content checked against the linked Meta and Wildix documentation. */
 window.INTECH_GUIDE_DATA = Object.freeze({
-  version: '5.0',
+  version: '6.0',
   reviewed: '7th December 2026',
   managerUrl: 'https://business.facebook.com/wa/manage/home/',
   templatesUrl: 'https://business.facebook.com/latest/whatsapp_manager/message_templates',
   sample: 'Hello from [your business]. Would you like to hear more about our services? Reply to speak with our team. Reply STOP if you no longer wish to receive marketing messages.',
   sources: [
+    {
+      label: 'YakChat: WhatsApp Manager video demonstration',
+      url: 'https://support.yakchat.com/portal/en/kb/articles/how-to-create-a-whatsapp-template-message'
+    },
     {
       label: 'Meta: template fundamentals',
       url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview'

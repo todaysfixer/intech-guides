@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#123d38"/><path d="M19 18h26v19H31l-9 9v-9h-3z" fill="none" stroke="#b7f4d9" stroke-width="4" stroke-linejoin="round"/><path d="M26 26h12m-12 5h8" stroke="#b7f4d9" stroke-width="3" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Intech">
+  <style>
+    .mk { fill: #00205C; }
+    @media (prefers-color-scheme: dark) { .mk { fill: #ffffff; } }
+  </style>
+  <circle class="mk" cx="384" cy="82" r="74"/>
+  <path class="mk" d="M296 112 C424 140 440 286 428 362 C417 486 322 588 226 640 C293 470 302 292 293 206 C287 160 262 132 254 118 C268 107 284 105 296 112 Z"/>
+</svg>

@@ -349,5 +349,6 @@
   render(false);
   $('application').hidden = false;
   $('fallback').hidden = true;
+  document.querySelector('.skip-link').setAttribute('href', '#step-title');
   $('reset').hidden = false;
 }());
