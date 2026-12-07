@@ -1,6 +1,6 @@
 /* Content checked against the linked Meta and Wildix documentation. */
 window.INTECH_GUIDE_DATA = Object.freeze({
-  version: '6.0',
+  version: '6.1',
   reviewed: '7th December 2026',
   managerUrl: 'https://business.facebook.com/wa/manage/home/',
   templatesUrl: 'https://business.facebook.com/latest/whatsapp_manager/message_templates',

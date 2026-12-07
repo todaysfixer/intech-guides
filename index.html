@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#00205c">
   <meta name="description" content="Create your first WhatsApp template with Intech. A short video, real screenshots and simple interactive steps, from signing in to Meta through to approval.">
-  <meta name="intech-build" content="6.0.0">
+  <meta name="intech-build" content="6.1.0">
   <title>Create a WhatsApp template | Intech Learning Centre</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/guide.css?v=6.0.0">
-  <link rel="stylesheet" href="assets/brand.css?v=6.0.0">
-  <link rel="stylesheet" href="assets/video.css?v=6.0.0">
-  <script src="assets/guide-content.js?v=6.0.0" defer></script>
-  <script src="assets/guide.js?v=6.0.0" defer></script>
-  <script src="assets/video.js?v=6.0.0" defer></script>
+  <link rel="stylesheet" href="assets/guide.css?v=6.1.0">
+  <link rel="stylesheet" href="assets/brand.css?v=6.1.0">
+  <link rel="stylesheet" href="assets/video.css?v=6.1.0">
+  <link rel="stylesheet" href="assets/entry.css?v=6.1.0">
+  <script src="assets/guide-content.js?v=6.1.0" defer></script>
+  <script src="assets/guide.js?v=6.1.0" defer></script>
+  <script src="assets/video.js?v=6.1.0" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#fallback">Skip to the current step</a>
@@ -32,12 +33,13 @@
     <div class="intro-copy">
       <p class="eyebrow"><span class="little-dot" aria-hidden="true"></span> WHATSAPP · GETTING STARTED</p>
       <h1 id="page-title">Your first template.<br><span>One simple step at a time.</span></h1>
-      <p class="intro-description">Open WhatsApp Manager alongside this guide. We will show you what to click, what to type and what happens next.</p>
+      <p class="intro-description">Follow nine short steps to prepare and submit your first WhatsApp template.</p>
       <div class="intro-actions">
-        <a class="button primary" id="manager-link" href="https://business.facebook.com/wa/manage/home/" target="_blank" rel="noopener noreferrer">Open WhatsApp Manager <span class="icon-external" aria-hidden="true"></span></a>
-        <span class="external-note">Official Meta website<br>Opens in a new tab</span>
+        <a class="button primary" id="start-guide" href="#fallback" aria-describedby="start-guide-context two-tab-note"><span id="start-guide-label">Start the guide</span><span aria-hidden="true">→</span></a>
+        <span class="guide-start-context" id="start-guide-context">Step 1 of 9 · Open and sign in</span>
       </div>
-      <p class="watch-shortcut"><a href="#video-guide" id="watch-shortcut"><span class="play-icon" aria-hidden="true"></span>Watch the short video <span class="watch-duration">1:16</span></a></p>
+      <p class="two-tab-note" id="two-tab-note">Make each change in WhatsApp Manager, then return here for the next step.</p>
+      <div class="intro-shortcuts"><a class="manager-shortcut" id="manager-link" href="https://business.facebook.com/wa/manage/home/" target="_blank" rel="noopener noreferrer"><span>Open WhatsApp Manager <span class="icon-external" aria-hidden="true"></span><small>Official Meta website · Opens in a new tab</small></span></a><p class="watch-shortcut"><a href="#video-guide" id="watch-shortcut"><span class="play-icon" aria-hidden="true"></span>Watch the short video <span class="watch-duration">1:16</span></a></p></div>
     </div>
     <div class="intro-visual" aria-hidden="true">
       <div class="message-demo"><div class="demo-label"><span class="demo-avatar">i</span><span>Your business</span><span class="demo-check">✓</span></div><div class="demo-bubble">Hello from our team.<br>How can we help you today?<span>Example message · 10:00</span></div><div class="demo-caption"><span>✓</span> Clear messages. Confident customers.</div></div>
@@ -117,7 +119,7 @@
   </section>
   <footer class="site-footer">
     <div class="footer-brand-row"><img class="footer-logo" src="assets/brand/intech-logo-white.png" alt="Intech · Telecom · I.T. · Mobile" width="500" height="186"><p class="footer-tagline">Your Technology. Simplified.<span>Clear guidance from the team you know.</span></p><div class="footer-contact"><a href="tel:+442380242525">023 8024 2525</a><a href="mailto:support@intechgroup.co.uk">Email Intech Support</a></div></div>
-    <div class="footer-top"><span><strong>Intech Learning Centre</strong> · <span id="build-label">Guide 6.0</span></span><button class="text-button" id="reset" type="button" hidden>Start again</button></div>
+    <div class="footer-top"><span><strong>Intech Learning Centre</strong> · <span id="build-label">Guide 6.1</span></span><button class="text-button" id="reset" type="button" hidden>Start again</button></div>
     <details class="source-details"><summary>About this guide, screenshots and sources</summary><p>Checked on 7th December 2026. The guide is for an existing WhatsApp Business account connected to Wildix. Meta may change its menus. The screenshots are genuine public reference images, hosted with this website so they do not rely on another site loading.</p><ul id="source-list"><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview" target="_blank" rel="noopener noreferrer">Meta template documentation</a></li><li><a href="https://wildix.atlassian.net/wiki/spaces/DOC/pages/647299088" target="_blank" rel="noopener noreferrer">Wildix WhatsApp integration documentation</a></li></ul><p>Screenshot credits: Serviceform and DoubleTick. Images remain unchanged; the guide zooms into the relevant controls. The full original is available in the image viewer. Meta and WhatsApp are their respective owners’ trademarks. Intech provides this learning guide independently.</p><p>Only your progress and practice draft are saved in this browser. “Start again” clears them. The guide has no analytics or account connection. The optional video connects to YouTube only when you open its player. Nothing in this guide sends a message to a customer.</p></details>
   </footer>
 </main>

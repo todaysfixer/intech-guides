@@ -27,9 +27,60 @@
     status: { image: 'list', region: [1685, 375, 405, 330], target: [1775, 427, 265, 180], label: 'Status · beside your template', caption: 'Active means approved. “Quality pending” is different from “In review”. Read your own template’s status.' }
   };
   function defaults() {
-    return { schema: 5, step: 0, done: [], status: 'unknown', draft: { name: 'business_introduction', language: 'en_GB', category: 'marketing', business: '', message: data.sample, edited: false } };
+    return { schema: 5, step: 0, done: [], status: 'unknown', draft: { name: 'business_introduction', language: 'en_GB', category: 'marketing', business: '', message: data.sample, edited: false, businessLink: { start: data.sample.indexOf('[your business]'), text: '[your business]' }, businessNeedsReview: false } };
   }
   function bounded(value, fallback, max) { return typeof value === 'string' ? value.slice(0, max) : fallback; }
+  function validBusinessLink(link, message) {
+    return link && Number.isInteger(link.start) && link.start >= 0 && typeof link.text === 'string' && link.text.length > 0 && message.slice(link.start, link.start + link.text.length) === link.text ? { start: link.start, text: link.text } : null;
+  }
+  function inferBusinessLink(message, business) {
+    var marker = message.indexOf('[your business]');
+    if (marker !== -1) return { start: marker, text: '[your business]' };
+    // Reconnect older drafts only at the known starter greeting, never at an arbitrary matching word.
+    var name = business.trim();
+    return name && message.startsWith('Hello from ' + name + '.') ? { start: 11, text: name } : null;
+  }
+  function applyBusinessName(draft) {
+    var link = validBusinessLink(draft.businessLink, draft.message);
+    if (!link) {
+      var marker = draft.message.indexOf('[your business]');
+      if (marker !== -1) link = { start: marker, text: '[your business]' };
+    }
+    if (!link) { draft.businessLink = null; return false; }
+    var name = draft.business.trim() || '[your business]';
+    draft.message = draft.message.slice(0, link.start) + name + draft.message.slice(link.start + link.text.length);
+    draft.businessLink = { start: link.start, text: name };
+    return true;
+  }
+  function hasOtherBusinessMention(draft, business) {
+    if (!business) return false;
+    var message = draft.message;
+    var link = validBusinessLink(draft.businessLink, message);
+    if (link) message = message.slice(0, link.start) + ' ' + message.slice(link.start + link.text.length);
+    // Detect a possible old name for review only. Never replace free text or match A/IT inside another word.
+    var escaped = business.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}_])' + escaped + '(?=$|[^\\p{L}\\p{N}_])', 'iu').test(message);
+  }
+  function trackBusinessNameEdit(draft, previous, next) {
+    var link = validBusinessLink(draft.businessLink, previous);
+    if (!link) { draft.businessLink = null; draft.businessNeedsReview = true; return; }
+    var start = 0;
+    while (start < previous.length && start < next.length && previous[start] === next[start]) start++;
+    if (previous === next) return;
+    var oldEnd = previous.length;
+    var newEnd = next.length;
+    while (oldEnd > start && newEnd > start && previous[oldEnd - 1] === next[newEnd - 1]) { oldEnd--; newEnd--; }
+    if (oldEnd <= link.start && start < link.start) {
+      link.start += newEnd - oldEnd;
+    } else if (start <= link.start + link.text.length) {
+      // An edit in or immediately beside the inserted name may change its meaning. Keep it, then ask the learner to check it.
+      draft.businessLink = null;
+      draft.businessNeedsReview = true;
+      return;
+    }
+    draft.businessLink = validBusinessLink(link, next);
+    if (!draft.businessLink) draft.businessNeedsReview = true;
+  }
   function validSteps(value) { return Array.isArray(value) ? Array.from(new Set(value.filter(function (n) { return Number.isInteger(n) && n >= 0 && n < steps.length; }))) : []; }
   function load() {
     var fresh = defaults();
@@ -55,8 +106,12 @@
       fresh.draft.language = ['en_GB', 'en_US', 'en'].includes(d.language) ? d.language : 'en_GB';
       fresh.draft.category = ['marketing', 'utility', 'authentication'].includes(d.category) ? d.category : 'marketing';
       fresh.draft.business = bounded(d.business, '', 120);
-      fresh.draft.message = bounded(d.message, data.sample, 1024);
+      // Automatic name insertion can take a draft over Meta's limit. Preserve it so the learner can shorten it.
+      fresh.draft.message = bounded(d.message, data.sample, 4096);
       fresh.draft.edited = d.edited === true;
+      fresh.draft.businessLink = validBusinessLink(d.businessLink, fresh.draft.message) || inferBusinessLink(fresh.draft.message, fresh.draft.business);
+      fresh.draft.businessNeedsReview = typeof d.businessNeedsReview === 'boolean' ? d.businessNeedsReview : !fresh.draft.businessLink;
+      applyBusinessName(fresh.draft);
       return fresh;
     } catch (error) { return fresh; }
   }
@@ -88,6 +143,14 @@
     $('step-picker').value = String(state.step);
     $('complete-step').checked = state.done.includes(state.step);
     updateNext();
+    updateEntry();
+  }
+  function updateEntry() {
+    var complete = state.done.length === steps.length;
+    var started = state.step > 0 || state.done.length > 0 || state.draft.edited || state.draft.business.trim() || state.draft.name !== 'business_introduction';
+    $('start-guide-label').textContent = complete ? 'Review your guide' : started ? 'Continue your guide' : 'Start the guide';
+    $('start-guide-context').textContent = (complete ? 'All 9 steps marked done · ' : '') + 'Step ' + (state.step + 1) + ' of ' + steps.length + ' · ' + steps[state.step].short;
+    $('start-guide').setAttribute('href', '#step-title');
   }
   function updateNext() {
     var last = state.step === steps.length - 1;
@@ -140,13 +203,21 @@
     return ok;
   }
   function messageActivity() {
-    return '<section class="practice-box" aria-labelledby="message-heading"><p class="practice-badge">WRITE IT HERE · COPY IT INTO META</p><h3 id="message-heading">Make the example your own</h3><p class="practice-intro">Marketing example. Add your business name and edit the message. Your draft stays in this browser. Use fictional details when practising.</p><div class="draft-grid"><div><div class="field"><label for="business-name">Your business name</label><input type="text" id="business-name" maxlength="120" placeholder="Enter your business name" autocomplete="organization"></div><div class="field"><label for="message-body">Message body</label><textarea id="message-body" rows="6" maxlength="1024" aria-describedby="body-count copy-status"></textarea><div class="draft-meta"><span>Text only · no variables needed</span><span id="body-count"></span></div><button class="button primary" id="copy-message" type="button">Copy message</button><p id="copy-status" class="copy-message" role="status"></p></div></div><div><div class="phone-preview"><div class="phone-header"><span class="phone-avatar" aria-hidden="true">B</span><span id="preview-business">Your business</span></div><div class="phone-body"><div class="preview-bubble"><span id="preview-message"></span><span class="preview-time">10:00 · Example preview</span></div></div></div><p class="preview-label">A preview of the wording, not a sent message.</p></div></div><details class="optional-help"><summary>Using this message with customers</summary><p>Send it only to people who have agreed to receive relevant marketing messages. Check any request to stop and remove that person from future marketing. This guide does not process STOP replies.</p><p>Intech can help with service messages and variables. Wildix advises that emojis sent to WhatsApp are not supported, so keep this first template to plain text.</p></details></section>';
+    return '<section class="practice-box" aria-labelledby="message-heading"><p class="practice-badge">WRITE IT HERE · COPY IT INTO META</p><h3 id="message-heading">Make the example your own</h3><p class="practice-intro">Marketing example. Add your business name and edit the message. Your draft stays in this browser. Use fictional details when practising.</p><div class="draft-grid"><div><div class="field"><label for="business-name">Your business name</label><input type="text" id="business-name" maxlength="120" placeholder="Enter your business name" autocomplete="organization"></div><div class="field"><label for="message-body">Message body</label><textarea id="message-body" rows="6" maxlength="1024" aria-describedby="body-count business-review-hint copy-status"></textarea><div class="draft-meta"><span>Text only · no variables needed</span><span id="body-count"></span></div><div class="tip" id="business-review" hidden><div><p id="business-review-hint"></p><label><input type="checkbox" id="confirm-business-name"> I have checked the business name in this message.</label></div></div><button class="button primary" id="copy-message" type="button">Copy message</button><p id="copy-status" class="copy-message" role="status"></p></div></div><div><div class="phone-preview"><div class="phone-header"><span class="phone-avatar" aria-hidden="true">B</span><span id="preview-business">Your business</span></div><div class="phone-body"><div class="preview-bubble"><span id="preview-message"></span><span class="preview-time">10:00 · Example preview</span></div></div></div><p class="preview-label">A preview of the wording, not a sent message.</p></div></div><details class="optional-help"><summary>Using this message with customers</summary><p>Send it only to people who have agreed to receive relevant marketing messages. Check any request to stop and remove that person from future marketing. This guide does not process STOP replies.</p><p>Intech can help with service messages and variables. Wildix advises that emojis sent to WhatsApp are not supported, so keep this first template to plain text.</p></details></section>';
+  }
+  function clearMessageCopyFeedback() {
+    $('copy-status').textContent = '';
+    $('copy-status').classList.remove('error');
   }
   function syncMessagePreview() {
     $('preview-message').textContent = state.draft.message;
-    $('preview-business').textContent = state.draft.business || 'Your business';
+    $('preview-business').textContent = state.draft.business.trim() || 'Your business';
     $('body-count').textContent = state.draft.message.length + ' / 1,024';
     $('message-body').setAttribute('aria-invalid', 'false');
+    var linked = Boolean(validBusinessLink(state.draft.businessLink, state.draft.message));
+    $('business-review').hidden = linked && !state.draft.businessNeedsReview;
+    $('confirm-business-name').checked = !state.draft.businessNeedsReview;
+    $('business-review-hint').textContent = $('business-review').hidden ? '' : linked ? 'Your business name has changed. Check that any other business names in your edited message are also correct.' : 'Your own wording has been kept. Check the business name in your message' + (state.draft.business.trim() ? ' against “' + state.draft.business.trim() + '” above.' : ', and enter your business name above if needed.');
   }
   function statusActivity() {
     var values = [
@@ -173,12 +244,16 @@
   }
   async function copyText(text, field, statusId) {
     var output = $(statusId);
+    var messageSnapshot = statusId === 'copy-status' ? JSON.stringify([state.draft.business, state.draft.message, state.draft.businessNeedsReview]) : null;
+    function unchanged() { return messageSnapshot === null || messageSnapshot === JSON.stringify([state.draft.business, state.draft.message, state.draft.businessNeedsReview]); }
     output.classList.remove('error');
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(text);
+      if (!unchanged()) return;
       output.textContent = 'Copied. Paste it into the matching field on Meta.';
     } catch (error) {
+      if (!unchanged()) return;
       field.focus();
       field.select();
       output.textContent = 'Text selected. Press Ctrl+C or Command+C, or touch and hold the selected text and choose Copy.';
@@ -202,28 +277,46 @@
     if (id === 'message') {
       $('business-name').value = state.draft.business;
       $('message-body').value = state.draft.message;
+      var businessAtFocus = state.draft.business.trim();
+      $('business-name').onfocus = function () { businessAtFocus = state.draft.business.trim(); };
       $('business-name').oninput = function () {
         state.draft.business = this.value;
-        if (!state.draft.edited) {
-          state.draft.message = data.sample.replace('[your business]', state.draft.business.trim() || '[your business]');
-          $('message-body').value = state.draft.message;
-        }
+        var linked = applyBusinessName(state.draft);
+        if (!linked || (businessAtFocus !== state.draft.business.trim() && hasOtherBusinessMention(state.draft, businessAtFocus))) state.draft.businessNeedsReview = true;
+        $('message-body').value = state.draft.message;
+        clearMessageCopyFeedback();
         syncMessagePreview(); save();
       };
       $('message-body').oninput = function () {
+        trackBusinessNameEdit(state.draft, state.draft.message, this.value);
         state.draft.message = this.value;
         state.draft.edited = true;
-        $('copy-status').textContent = '';
-        $('copy-status').classList.remove('error');
+        var marker = state.draft.message.indexOf('[your business]');
+        if (marker !== -1) {
+          var caret = this.selectionStart;
+          state.draft.businessLink = { start: marker, text: '[your business]' };
+          state.draft.businessNeedsReview = false;
+          applyBusinessName(state.draft);
+          this.value = state.draft.message;
+          if (caret > marker) caret = caret >= marker + 15 ? caret + state.draft.businessLink.text.length - 15 : marker + state.draft.businessLink.text.length;
+          this.setSelectionRange(caret, caret);
+        }
+        clearMessageCopyFeedback();
         syncMessagePreview(); save();
+      };
+      $('confirm-business-name').onchange = function () {
+        state.draft.businessNeedsReview = !this.checked;
+        if (this.checked && !state.draft.businessLink) state.draft.businessLink = inferBusinessLink(state.draft.message, state.draft.business);
+        clearMessageCopyFeedback(); syncMessagePreview(); save();
       };
       $('copy-message').onclick = function () {
         var message = state.draft.message.trim();
-        if (!message || message.length > 1024 || message.includes('[your business]')) {
-          $('copy-status').textContent = !message ? 'Write a message before copying.' : message.includes('[your business]') ? 'Enter your business name above, or replace [your business] in the message.' : 'Keep the message to 1,024 characters or fewer.';
+        var tooLong = state.draft.message.length > 1024;
+        if (!message || tooLong || message.includes('[your business]') || state.draft.businessNeedsReview) {
+          $('copy-status').textContent = !message ? 'Write a message before copying.' : message.includes('[your business]') ? 'Enter your business name above, or replace [your business] in the message.' : tooLong ? 'Keep the message to 1,024 characters or fewer.' : 'Check the business name in your message, then tick the confirmation above before copying.';
           $('copy-status').classList.add('error');
           $('message-body').setAttribute('aria-invalid', 'true');
-          (message.includes('[your business]') && !state.draft.edited ? $('business-name') : $('message-body')).focus();
+          (message.includes('[your business]') ? $('business-name') : state.draft.businessNeedsReview && message && !tooLong ? $('confirm-business-name') : $('message-body')).focus();
           return;
         }
         copyText(state.draft.message, $('message-body'), 'copy-status');
@@ -320,6 +413,7 @@
   });
   $('steps-list').onclick = function (e) { var button = e.target.closest('[data-step]'); if (button) go(Number(button.dataset.step)); };
   $('step-picker').onchange = function () { go(Number(this.value)); };
+  $('start-guide').onclick = function (event) { event.preventDefault(); go(state.step); };
   $('back').onclick = function () { go(state.step - 1); };
   $('next').onclick = function () {
     if (state.step < steps.length - 1) go(state.step + 1);

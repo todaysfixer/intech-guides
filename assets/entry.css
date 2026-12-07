@@ -1,0 +1,14 @@
+/* One clear route into the lesson, with optional shortcuts kept available. */
+.intro-actions{flex-wrap:wrap;gap:12px 18px;margin-top:24px}
+#start-guide{white-space:nowrap;min-height:48px}
+.guide-start-context{font-size:12px;line-height:1.6;color:var(--muted);max-width:245px}
+.two-tab-note{font-size:13px;line-height:1.7;color:#33415c;max-width:540px;margin:14px 0 0}
+.intro-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 25px;margin-top:17px}
+.manager-shortcut{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:1.6;font-weight:700;text-decoration:none;color:#0369a1}
+.manager-shortcut:hover{text-decoration:underline}
+.manager-shortcut small{display:block;font-size:10px;font-weight:400;color:var(--muted)}
+.intro-shortcuts .watch-shortcut{margin:0;font-size:12px}
+.intro-shortcuts .watch-shortcut a{min-height:44px}
+@media(max-width:760px){.intro-actions{gap:10px 16px;margin-top:20px}.guide-start-context{font-size:11px}.two-tab-note{font-size:12px;margin-top:13px}.intro-shortcuts{gap:7px 20px;margin-top:13px}}
+@media(max-width:430px){.intro-actions{align-items:flex-start;flex-direction:column;gap:8px}.guide-start-context{max-width:none}.intro-shortcuts{align-items:flex-start;flex-direction:column;gap:4px}}
+@media print{.intro-shortcuts,.two-tab-note{display:none!important}}

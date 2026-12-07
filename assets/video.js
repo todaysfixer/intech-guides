@@ -48,6 +48,10 @@
     section.scrollIntoView({ block: 'start', behavior: 'auto' });
     loadButton.focus({ preventScroll: true });
   });
+  document.getElementById('start-guide').addEventListener('click', function () {
+    closePlayer(false);
+    section.open = false;
+  });
   document.getElementById('return-to-guide').addEventListener('click', function (event) {
     var title = document.getElementById('step-title');
     if (!title || document.getElementById('application').hidden) return;

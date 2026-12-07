@@ -4,7 +4,7 @@ An interactive, beginner-friendly guide for an existing WhatsApp Business accoun
 
 **Live website:** https://todaysfixer.github.io/intech-guides/
 
-## Version 6.0
+## Version 6.1
 
 Published from the root of the `main` branch on GitHub Pages. There is no build step. The guide, original brand assets, fonts and screenshots are served locally. The optional video loads from YouTube only after an explicit click.
 
@@ -12,6 +12,7 @@ Published from the root of the `main` branch on GitHub Pages. There is no build 
 - `assets/guide-content.js`: the nine steps, help text and documentation links.
 - `assets/guide.js`: navigation, saved drafts, practice activities, copying and image viewer.
 - `assets/guide.css`: desktop, tablet, phone and print layouts.
+- `assets/entry.css`: the Start/Continue route, saved-step context and direct Meta shortcut.
 - `assets/brand.css`, `assets/brand/`, `assets/fonts/`: original Intech logos, local Montserrat/Open Sans fonts, font licence and matching website styles.
 - `assets/video.js`, `assets/video.css`: optional click-to-load video with a permanent external fallback.
 - `assets/screenshots/`: four unchanged reference screenshots, served by this website.
@@ -49,3 +50,13 @@ For changes, also test closed/open/player states, no third-party requests before
 - [Video publisher source](https://support.yakchat.com/portal/en/kb/articles/how-to-create-a-whatsapp-template-message)
 - [Full original video](https://www.youtube.com/watch?v=18Q8xpVPP-I)
 - [Intech brand source](https://www.intechgroup.co.uk/)
+
+## Entry and return journey
+
+The primary action starts the guide or continues the saved step. It moves focus to the current instruction without completing a step or resetting any draft. Once all steps are marked done, it offers Review your guide. The direct WhatsApp Manager link remains available as a separate shortcut, beside a visible explanation to make each change on Meta and return to the guide. Starting the guide closes any loaded optional video. With JavaScript disabled, the start link reaches the static instructions.
+
+## Business name in the message editor
+
+The editor tracks the exact name span it inserted, so users can add the business name before or after editing their message. Changes update that span without replacing unrelated text. If the user rewrites the name manually, or another old-name mention remains, their text is preserved and a short name check is required before copying. Normal tracked name changes require no extra confirmation. Copy feedback is cleared after edits, including a delayed clipboard response. Existing schema-5 drafts are retained, with safe recovery of older starter drafts and a check for ambiguous custom wording.
+
+Validated with actual typing in both orders, renaming, clearing, short names, manual edits, duplicate old-name mentions, reload/navigation, older drafts, clipboard timing and phone layout.
